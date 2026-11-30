@@ -4,3 +4,7 @@
 *.npz binary
 *.bin binary
 *.stl binary
+
+# Surveyed map/route files are hash-checked by AutoMapV2: keep bytes exactly as delivered.
+AutoMapV2/config/** -text
+config/blue_route/** -text
