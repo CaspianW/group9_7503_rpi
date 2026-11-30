@@ -3,10 +3,10 @@ import math
 import os
 import re
 
-# 本车树莓派代码（prepare_online.sh、BlueRoute、terminal_remote.py、HANDOFF）一致：
-# 20° = 抬升（顶起货架），160° = 下降（空载下位）。如现场遥控实测相反，用环境变量覆盖。
-LIFT_UP = int(os.environ.get('JAR_V2_LIFT_UP', '20'))
-LIFT_DOWN = int(os.environ.get('JAR_V2_LIFT_DOWN', '160'))
+# 2026-11-30 现场实测：车上遥控 r 发 160°，升降台上升；f 发 20°，下降。
+# 因此 160° = 抬升（顶起货架），20° = 下降（空载下位）。如机构改装后方向相反，用环境变量覆盖。
+LIFT_UP = int(os.environ.get('JAR_V2_LIFT_UP', '160'))
+LIFT_DOWN = int(os.environ.get('JAR_V2_LIFT_DOWN', '20'))
 
 
 def lift_settled(sample,lifter_state,angle,sent,now):
