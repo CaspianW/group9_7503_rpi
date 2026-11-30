@@ -159,6 +159,45 @@ def _resolve_serial_config():
     return serial_dev, serial_baud, odom_params
 
 
+def _check_and_free_serial(device):
+    def _run_fuser():
+        try:
+            return subprocess.run(['fuser', str(device)], capture_output=True, text=True)
+        except OSError:
+            return None
+
+    check = _run_fuser()
+    if check is None or check.returncode != 0:
+        return  # Free (rc=1) or fuser unavailable/non-fatal; let bridge open directly.
+
+    # Serial port is genuinely held: clean up any stale bridge/supervisor (including other ROS_DOMAIN_IDs).
+    print(f'[清理] 串口 {device} 正被占用，正在自动清理残留的 v8_serial_bridge / motion_supervisor...', flush=True)
+    subprocess.run(['pkill', '-f', 'v8_serial_bridge|motion_supervisor'], capture_output=True)
+    for _ in range(10):
+        time.sleep(0.15)
+        check = _run_fuser()
+        if check is None or check.returncode != 0:
+            return
+
+    # Still held by a non-bridge process; force-kill stale bridge if stuck, then report exact holder.
+    subprocess.run(['pkill', '-9', '-f', 'v8_serial_bridge|motion_supervisor'], capture_output=True)
+    time.sleep(0.3)
+    check = _run_fuser()
+    if check is None or check.returncode != 0:
+        return
+
+    detail = ''
+    try:
+        info = subprocess.run(['fuser', '-v', str(device)], capture_output=True, text=True)
+        detail = (info.stderr or info.stdout or '').strip()
+    except OSError:
+        pass
+    msg = f'ESP32 串口仍被其他进程占用：{device}'
+    if detail:
+        msg += '\n' + detail
+    raise RuntimeError(msg)
+
+
 def ensure_hardware(node, *, teaching=False):
     deadline = time.monotonic()+1.5
     while time.monotonic() < deadline:
@@ -185,9 +224,7 @@ def ensure_hardware(node, *, teaching=False):
     device = Path(serial_dev)
     if not serial_dev or not device.is_char_device():
         raise RuntimeError('ESP32 串口设备不存在：'+str(serial_dev or '(未找到)'))
-    check = subprocess.run(['fuser', str(device)], capture_output=True)
-    if check.returncode != 1:
-        raise RuntimeError('ESP32 串口正在使用或无法核查：'+str(device))
+    _check_and_free_serial(device)
     command = ['ros2', 'run', 'jar_bringup', 'v8_serial_bridge', '--ros-args']
     if odom_params:
         command += ['--params-file', odom_params]
