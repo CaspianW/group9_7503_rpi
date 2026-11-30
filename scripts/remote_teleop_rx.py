@@ -289,7 +289,12 @@ def main():
         running = True
         while running and rclpy.ok():
             if child is not None and child.poll() is not None:
-                raise RuntimeError(f'Hardware bridge exited unexpectedly; check {log.name}')
+                tail = ''
+                try:
+                    tail = '\n' + Path(log.name).read_text(encoding='utf-8', errors='replace')[-800:].strip()
+                except OSError:
+                    pass
+                raise RuntimeError(f'Hardware bridge exited unexpectedly; check {log.name}{tail}')
 
             executor.spin_once(timeout_sec=0.01)
             rlist, _, _ = select.select([stdin_fd], [], [], 0.01)

@@ -225,19 +225,27 @@ def ensure_hardware(node, *, teaching=False):
     if not serial_dev or not device.is_char_device():
         raise RuntimeError('ESP32 串口设备不存在：'+str(serial_dev or '(未找到)'))
     _check_and_free_serial(device)
-    command = ['ros2', 'run', 'jar_bringup', 'v8_serial_bridge', '--ros-args']
+    repo_root = Path(__file__).resolve().parents[1]
+    bridge_src = str(repo_root / 'ros2_ws' / 'src' / 'jar_bringup')
+    env = dict(os.environ)
+    env['PYTHONPATH'] = bridge_src + (os.pathsep + env['PYTHONPATH'] if env.get('PYTHONPATH') else '')
+    command = [
+        sys.executable, '-u', '-c',
+        'from jar_bringup.v8_serial_bridge import main; main()',
+        '--ros-args',
+    ]
     if odom_params:
         command += ['--params-file', odom_params]
     command += ['-p', f'serial_dev:={serial_dev}', '-p', f'serial_baud:={serial_baud}']
-    folder = Path(__file__).resolve().parents[1]/'run'
+    folder = repo_root / 'run'
     folder.mkdir(exist_ok=True)
     log = (folder/('terminal_hardware_'+time.strftime('%Y%m%d_%H%M%S')+'.log')).open('w')
     try:
-        child = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+        child = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT, env=env, start_new_session=True)
     except Exception:
         log.close()
         raise
-    print('[启动] 仅启动底盘串口桥 v8_serial_bridge（忽略雷达/相机/扫码等所有传感器）；日志：'+log.name, flush=True)
+    print('[启动] 直接从源码启动底盘串口桥 v8_serial_bridge（无需 colcon build，忽略所有传感器）；日志：'+log.name, flush=True)
     return child, log, False
 
 
@@ -264,7 +272,12 @@ def main():
         tty.setcbreak(sys.stdin.fileno())
         while rclpy.ok():
             if child is not None and child.poll() is not None:
-                raise RuntimeError('设备进程退出；请检查 '+log.name)
+                tail = ''
+                try:
+                    tail = '\n' + Path(log.name).read_text(encoding='utf-8', errors='replace')[-800:].strip()
+                except OSError:
+                    pass
+                raise RuntimeError('设备进程退出；请检查 '+log.name+tail)
             rclpy.spin_once(node, timeout_sec=0.)
             if select.select([sys.stdin], [], [], .02)[0]:
                 data = os.read(sys.stdin.fileno(), 1024)
