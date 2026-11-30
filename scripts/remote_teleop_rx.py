@@ -42,7 +42,7 @@ from terminal_remote import configure_teleop, ensure_hardware
 class Group9RemoteTeleopRx(Node):
     WATCHDOG_S = 0.25
 
-    def __init__(self, *, lift_up=20, lift_down=160, use_supervisor=False):
+    def __init__(self, *, lift_up=160, lift_down=20, use_supervisor=False):
         super().__init__('win_remote_teleop_rx')
         self.lift_up = int(lift_up)
         self.lift_down = int(lift_down)
@@ -251,8 +251,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--no-drivers', action='store_true',
                         help='Require existing v8_serial_bridge + motion_supervisor (do not spawn bringup)')
-    parser.add_argument('--lift-up', type=int, default=20, help='Lift raised servo angle deg (default: 20)')
-    parser.add_argument('--lift-down', type=int, default=160, help='Lift lowered servo angle deg (default: 160)')
+    parser.add_argument('--lift-up', type=int, default=160, help='Lift raised servo angle deg (default: 160)')
+    parser.add_argument('--lift-down', type=int, default=20, help='Lift lowered servo angle deg (default: 20)')
     args = parser.parse_args()
 
     child = log = node = executor = None

@@ -5,13 +5,13 @@
 ## 1. 一键手动遥控（50 Hz 实时按下/松手即停）
 
 ```powershell
-python "scripts\windows\win_teleop.py" --host <Pi用户名>@<Pi地址> --remote-dir ~/group9_7503_rpi
+python "scripts\windows\win_teleop.py" --host ubuntu@rsi-ac-09.local --remote-dir ~/group9_7503_rpi
 ```
 
 - 按住 `W/S/A/D` 前后左右移动（默认 `0.50 m/s`），`Q/E` 旋转（默认 `0.80 rad/s`），按住 `Shift` 慢速微调（`0.45x`）
 - **松手 10 ms 内立即停车**，切出窗口（Alt+Tab）自动停车
-- `R` 抬升（20°），`F` 下降（160°），`X` 急停，`G` 解除急停，`P` 打印扫码汇总，`ESC` / `Ctrl+C` 干净退出
-- 树莓派端自动调用 `scripts/remote_teleop_rx.py`：走 `/cmd_vel_teleop` + `/teleop_active` → `motion_supervisor`（自动关闭遥操避障并校验），升降走 `/lifter_command`（20°/160°），自动启动扫码并实时同步到 Windows 第二个窗口
+- `R` 抬升（160°），`F` 下降（20°），`X` 急停，`G` 解除急停，`P` 打印扫码汇总，`ESC` / `Ctrl+C` 干净退出
+- 树莓派端自动调用 `scripts/remote_teleop_rx.py`：独立启动时直连 `v8_serial_bridge`（不检查雷达/相机等传感器），速度直发 `/cmd_vel`，升降走 `/lifter_command`（160°/20°）
 
 ## 2. 一键自动任务（START → A/B/C/D → END）
 

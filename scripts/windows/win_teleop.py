@@ -23,7 +23,7 @@ VK_SHIFT = 0x10
 VK_ESCAPE = 0x1B
 VK_SPACE = 0x20
 
-DEFAULT_HOST = os.environ.get('GROUP9_PI_HOST', 'pi@raspberrypi.local')
+DEFAULT_HOST = os.environ.get('GROUP9_PI_HOST', 'ubuntu@rsi-ac-09.local')
 DEFAULT_REMOTE_DIR = os.environ.get('GROUP9_PI_DIR', '')
 
 
@@ -94,7 +94,7 @@ def _remote_dir_resolver_shell(remote_dir):
     )
 
 
-def build_remote_cmd(*, remote_dir='', no_drivers=False, lift_up=20, lift_down=160, ros_domain_id=None):
+def build_remote_cmd(*, remote_dir='', no_drivers=False, lift_up=160, lift_down=20, ros_domain_id=None):
     rx_args = [f'--lift-up {int(lift_up)}', f'--lift-down {int(lift_down)}']
     if no_drivers:
         rx_args.append('--no-drivers')
@@ -138,10 +138,10 @@ def main():
                         help='Normal turn rate rad/s (default: 0.80, matching AGENTS.md)')
     parser.add_argument('--slow-scale', type=float, default=0.45,
                         help='Speed multiplier while holding Shift (default: 0.45)')
-    parser.add_argument('--lift-up', type=int, default=20,
-                        help='Lift raised servo angle deg (default: 20)')
-    parser.add_argument('--lift-down', type=int, default=160,
-                        help='Lift lowered servo angle deg (default: 160)')
+    parser.add_argument('--lift-up', type=int, default=160,
+                        help='Lift raised servo angle deg (default: 160)')
+    parser.add_argument('--lift-down', type=int, default=20,
+                        help='Lift lowered servo angle deg (default: 20)')
     parser.add_argument('--ros-domain-id', type=int, default=None,
                         help='Override ROS_DOMAIN_ID on Pi (default: 0)')
     parser.add_argument('--no-drivers', action='store_true',

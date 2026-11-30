@@ -102,7 +102,7 @@ class Controls:
         if key in ('r', 'f'):
             # Key repeat must not restart the lift's settling timer.
             if key != self.lift_key or now-self.lift_at > .7:
-                angle = 20 if key == 'r' else 160
+                angle = 160 if key == 'r' else 20
                 self.lift.publish(Int32(data=angle))
                 print('[升降请求] '+str(angle)+'°（以反馈及实际机构为准）', flush=True)
             self.lift_key, self.lift_at = key, now
@@ -215,7 +215,7 @@ def main():
         controls = Controls(node, use_supervisor=use_supervisor)
         if not teaching and use_supervisor:
             configure_teleop(node)
-        print('按住 W/S 前后、A/D 平移 0.5 m/s，Q/E 转向 0.8 rad/s；R 上升20°，F 下降160°。\n'
+        print('按住 W/S 前后、A/D 平移 0.5 m/s，Q/E 转向 0.8 rad/s；R 上升160°，F 下降20°。\n'
               '空格/X 停车；Ctrl+C 退出。无需回车。已忽略雷达/相机等所有传感器检查。\n'
               '终端无松键事件：靠按键重复续行，停止重复后最多0.25秒归零。', flush=True)
         saved = termios.tcgetattr(sys.stdin)
