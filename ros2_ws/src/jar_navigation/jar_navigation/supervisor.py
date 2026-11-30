@@ -227,10 +227,10 @@ class Supervisor(Node):
         map_check=known_only or self.source!='nav' or self.get_parameter('nav_map_check').value
         if getattr(self,'profile_error','') and not teleop_bypass:reason=self.profile_error
         elif self.estop: reason='emergency_stop'
-        elif wall-self.clock_changed_at>2.: reason='sensor_timeout'
-        elif self.manual and now-self.manual_at>.35: reason='teleop_timeout'
+        elif not teleop_bypass and wall-self.clock_changed_at>2.: reason='sensor_timeout'
+        elif not teleop_bypass and self.manual and now-self.manual_at>.35: reason='teleop_timeout'
         elif not teleop_bypass and (now-self.scan_at>.6 or now-self.odom_at>.6): reason='sensor_timeout'
-        elif now-stamp>.35: reason='command_timeout'
+        elif not teleop_bypass and now-stamp>.35: reason='command_timeout'
         elif self.source=='stop': reason='stopped'
         elif not all(math.isfinite(v) for v in (cmd.linear.x,cmd.linear.y,cmd.angular.z)): reason='invalid_command'
         elif not teleop_bypass and self.mode=='front120' and cmd.linear.x < -.001: reason='blind_reverse'

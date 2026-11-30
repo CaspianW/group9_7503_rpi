@@ -40,7 +40,7 @@ from terminal_remote import configure_teleop, ensure_hardware
 
 
 class Group9RemoteTeleopRx(Node):
-    WATCHDOG_S = 0.25
+    WATCHDOG_S = 0.60
 
     def __init__(self, *, lift_up=160, lift_down=20, use_supervisor=False):
         super().__init__('win_remote_teleop_rx')
@@ -240,11 +240,13 @@ class Group9RemoteTeleopRx(Node):
         now = time.monotonic()
         if self.moving and (now - self.last_cmd_mono) > self.WATCHDOG_S:
             self.stop_motion()
-        elif self.active and self.moving:
-            self.owner_pub.publish(Bool(data=True))
-            msg = Twist()
-            msg.linear.x, msg.linear.y, msg.angular.z = self.current_vel
-            self.cmd_pub.publish(msg)
+        elif self.active:
+            if self.use_supervisor:
+                self.owner_pub.publish(Bool(data=True))
+            if self.moving or self.use_supervisor:
+                msg = Twist()
+                msg.linear.x, msg.linear.y, msg.angular.z = self.current_vel
+                self.cmd_pub.publish(msg)
 
 
 def main():

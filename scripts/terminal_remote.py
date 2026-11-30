@@ -166,16 +166,21 @@ def ensure_hardware(node, *, teaching=False):
     names = node.get_node_names()
     if teaching and 'mission_control' in names:
         raise RuntimeError('任务正在运行，无法接入示教遥控')
-    if 'v8_serial_bridge' in names and 'motion_supervisor' in names:
-        print('[连接] 使用现有底盘与监督器；首次按控制键才接管（忽略所有传感器检查）。', flush=True)
-        return None, None, True
-    if 'v8_serial_bridge' in names:
-        print('[连接] 直连现有 v8_serial_bridge（不经过监督器、不检查任何传感器）。', flush=True)
-        return None, None, False
     if teaching:
+        if 'v8_serial_bridge' in names and 'motion_supervisor' in names:
+            print('[连接] 使用现有底盘与监督器（示教模式）。', flush=True)
+            return None, None, True
         raise RuntimeError('示教底盘节点尚未就绪')
-    if any(name in names for name in ('motion_supervisor', 'mission_control')):
-        raise RuntimeError('现有机器人会话不完整（缺少 v8_serial_bridge）；请先停止残留节点')
+    if 'motion_supervisor' in names:
+        print('[清理] 检测到残留 motion_supervisor，正在关闭以便直连底盘（不触发任何 timeout）...', flush=True)
+        subprocess.run(['pkill', '-f', 'motion_supervisor'], capture_output=True)
+        time.sleep(0.5)
+        for _ in range(5):
+            rclpy.spin_once(node, timeout_sec=.05)
+        names = node.get_node_names()
+    if 'v8_serial_bridge' in names:
+        print('[连接] 直连现有 v8_serial_bridge（绕过监督器，无传感器/遥控超时拦截）。', flush=True)
+        return None, None, False
     serial_dev, serial_baud, odom_params = _resolve_serial_config()
     device = Path(serial_dev)
     if not serial_dev or not device.is_char_device():
