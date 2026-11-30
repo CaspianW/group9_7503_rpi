@@ -7,10 +7,13 @@ package_name = "jar_navigation"
 
 def package_files(directory):
     paths = []
-    for path, _, filenames in os.walk(directory):
+    for path, dirnames, filenames in os.walk(directory):
+        dirnames[:] = [d for d in dirnames if d != "__pycache__"]
         for filename in filenames:
+            if filename.endswith(".pyc"):
+                continue
             paths.append(os.path.join(path, filename))
-    return paths
+    return sorted(paths)
 
 
 setup(

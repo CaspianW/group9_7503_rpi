@@ -3,30 +3,54 @@ from pathlib import Path
 from setuptools import find_packages, setup
 
 package_name = "jar_gazebo"
-pkg_dir = Path(__file__).parent
+pkg_dir = Path(__file__).resolve().parent
+
+
+def _rel_files(paths):
+    return sorted(
+        p.relative_to(pkg_dir).as_posix()
+        for p in paths
+        if p.is_file() and "__pycache__" not in p.parts and p.suffix != ".pyc"
+    )
+
+
+def _glob_rel(subdir, pattern):
+    target = pkg_dir / subdir
+    if not target.is_dir():
+        return []
+    return _rel_files(target.glob(pattern))
+
 
 data_files = [
     ("share/ament_index/resource_index/packages", ["resource/" + package_name]),
     ("share/" + package_name, ["package.xml"]),
-    ("share/" + package_name + "/config", [str(p) for p in (pkg_dir / "config").glob("*.yaml")]),
-    ("share/" + package_name + "/worlds", [str(p) for p in (pkg_dir / "worlds").glob("*.sdf")]),
-    ("share/" + package_name + "/launch", [str(p) for p in (pkg_dir / "launch").glob("*.py")]),
-    ("share/" + package_name + "/qr_codes", [str(p) for p in (pkg_dir / "qr_codes").glob("*.png")]),
-    ("share/" + package_name + "/maps", [str(p) for p in (pkg_dir / "maps").glob("*") if p.is_file()]),
-    ("share/" + package_name + "/docs", [str(p) for p in (pkg_dir / "docs").glob("*.md")]),
 ]
+for subdir, pattern in (
+    ("config", "*.yaml"),
+    ("worlds", "*.sdf"),
+    ("launch", "*.py"),
+    ("qr_codes", "*.png"),
+    ("maps", "*"),
+    ("docs", "*.md"),
+):
+    files = _glob_rel(subdir, pattern)
+    if files:
+        data_files.append(("share/" + package_name + "/" + subdir, files))
 
 # models/<model_name>/{model.sdf, model.config} keep their subdirectory
-for model_dir in sorted((pkg_dir / "models").iterdir()):
-    if not model_dir.is_dir():
-        continue
-    files = sorted(str(p) for p in model_dir.iterdir() if p.is_file())
-    if files:
-        data_files.append(("share/" + package_name + "/models/" + model_dir.name, files))
-    for subdir in sorted(p for p in model_dir.rglob('*') if p.is_dir()):
-        nested = [str(p) for p in subdir.iterdir() if p.is_file()]
-        if nested:
-            data_files.append(("share/" + package_name + "/models/" + str(subdir.relative_to(pkg_dir/'models')), nested))
+models_root = pkg_dir / "models"
+if models_root.is_dir():
+    for model_dir in sorted(models_root.iterdir()):
+        if not model_dir.is_dir() or model_dir.name == "__pycache__":
+            continue
+        files = _rel_files(model_dir.iterdir())
+        if files:
+            data_files.append(("share/" + package_name + "/models/" + model_dir.name, files))
+        for subdir in sorted(p for p in model_dir.rglob("*") if p.is_dir() and "__pycache__" not in p.parts):
+            nested = _rel_files(subdir.iterdir())
+            if nested:
+                rel_sub = subdir.relative_to(models_root).as_posix()
+                data_files.append(("share/" + package_name + "/models/" + rel_sub, nested))
 
 setup(
     name=package_name,
