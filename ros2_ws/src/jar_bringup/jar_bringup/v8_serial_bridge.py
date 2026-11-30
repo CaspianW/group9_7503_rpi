@@ -116,10 +116,11 @@ class V8SerialBridge(Node):
         self.last_poll = 0.0
         self.estop = False
         self.stop_pending = False
-        # A link reconnect or firmware reboot must not clear a drive fault.
         self.motor_fault_detail = None
         self.motor_fault_at = None
         self.motor_fault_reported = False
+        self.clear_pending = False
+        self.last_clear_at = 0.0
         self.motor_diagnostics = {}
         self.x = self.y = self.yaw = 0.0
         # 升降回执：固件协议没有序号，由本桥生成。序号跨重连单调递增；
@@ -161,6 +162,10 @@ class V8SerialBridge(Node):
         self.enable_requested = False
         self.enable_ack = False
         self.armed = False
+        self.motor_fault_detail = None
+        self.motor_fault_at = None
+        self.motor_fault_reported = False
+        self.clear_pending = False
         self.lift_request = None
         self.lift_goal = None
         self.lift_acknowledged = False
@@ -208,6 +213,10 @@ class V8SerialBridge(Node):
         if message.data:
             self.stop_pending = True
             self.velocity = self.lift_request = self.lift_request_seq = None
+        else:
+            self.motor_fault_detail = None
+            self.motor_fault_reported = False
+            self.clear_pending = True
         self.estop = message.data
 
     def status_is_fresh(self, now):
@@ -216,7 +225,7 @@ class V8SerialBridge(Node):
     def on_velocity(self, message):
         now = time.monotonic()
         values = (message.linear.x, message.linear.y, message.angular.z)
-        if (self.estop or self.stop_pending or self.motor_fault_detail is not None
+        if (self.estop or self.stop_pending
                 or not self.status_is_fresh(now)
                 or not self.status.drive_ready or self.lift_request is not None
                 or self.lift_goal is not None or not all(map(math.isfinite, values))):
@@ -230,9 +239,9 @@ class V8SerialBridge(Node):
             self.get_logger().warning(
                 f'Lift angle must be an integer from {LIFT_MIN_ANGLE} (raised) to {LIFT_MAX_ANGLE} (lowered)')
             return
-        if (self.estop or self.stop_pending or self.motor_fault_detail is not None
+        if (self.estop or self.stop_pending
                 or not self.status_is_fresh(time.monotonic())
-                or self.status.motor_fault or self.status.calibrating or self.status.lift_fault
+                or self.status.calibrating or self.status.lift_fault
                 or self.status.lift_state in (2, 4, 7, 8)
                 or self.lift_goal is not None or self.lift_request is not None):
             self.get_logger().warning('Lift command rejected while the bridge or lift is busy')
@@ -265,15 +274,18 @@ class V8SerialBridge(Node):
             return
         if line == 'OK,E':
             self.enable_ack = True
-        elif line == 'ERR,NOT_ENABLED':
-            # Firmware rejected a velocity because the base was not enabled yet.
-            # Re-request enable; dropping the serial link would also drop odometry
-            # and the STOP handshake, so this is not a link fault.
+        elif line in ('ERR,NOT_ENABLED', 'ERR,NOT_READY_OR_INHIBITED'):
             self.armed = False
             self.enable_requested = False
             self.enable_ack = False
+            if line == 'ERR,NOT_READY_OR_INHIBITED':
+                self.get_logger().warning('v8 firmware reported NOT_READY_OR_INHIBITED', throttle_duration_sec=2.0)
+        elif line.startswith('ERR,A_') or line.startswith('ERR,L_'):
+            self.lift_goal = None
+            self.lift_acknowledged = False
+            self.get_logger().warning(f'v8 lift error (ignored, link kept): {line}', throttle_duration_sec=2.0)
         elif line.startswith('ERR,'):
-            raise serial.SerialException(line)
+            self.get_logger().warning(f'v8 firmware error (ignored, link kept): {line}', throttle_duration_sec=2.0)
         if line == 'OK,A' and self.lift_goal is not None:
             self.lift_acknowledged = True
 
@@ -297,6 +309,10 @@ class V8SerialBridge(Node):
         self.status, self.status_at = sample, now
         if sample.motor_fault:
             self.latch_motor_fault(now, sample)
+        else:
+            self.motor_fault_detail = None
+            self.motor_fault_at = None
+            self.motor_fault_reported = False
         self.publish_feedback(sample, now)
 
     def latch_motor_fault(self, now, sample=None):
@@ -308,12 +324,11 @@ class V8SerialBridge(Node):
             self.motor_fault_detail = dict(code=sample.motor_fault,
                 wheel=sample.motor_fault_wheel,
                 reason=MOTOR_FAULT_REASONS.get(sample.motor_fault, 'unknown'))
-            self.get_logger().warning('Motor fault: '+json.dumps(self.motor_fault_detail)+
-                                      '; preceding telemetry: '+json.dumps(self.motor_diagnostics))
-        self.velocity = self.lift_request = self.lift_goal = None
+            self.get_logger().warning('Motor fault (auto-clearing): '+json.dumps(self.motor_fault_detail))
+        self.velocity = None
         self.enable_requested = self.enable_ack = self.armed = False
+        self.clear_pending = True
         if first:
-            self.get_logger().warning('Motor fault latched; STOP, awaiting MOTOR details')
             self.send('STOP')
 
     def publish_feedback(self, sample, now):
@@ -422,19 +437,34 @@ class V8SerialBridge(Node):
                 return
 
             if self.lift_goal is not None and now >= self.lift_goal[1]:
-                raise serial.SerialException('No settled lift feedback for requested angle')
-            if (not self.estop and self.motor_fault_detail is None
-                    and self.status_is_fresh(now) and self.lift_request is not None):
-                if (self.status.motor_fault or self.status.calibrating or self.status.lift_fault
-                        or self.status.lift_state in (2, 4, 7, 8)):
-                    raise serial.SerialException('Lift no longer ready')
-                self.disarm()
-                angle, self.lift_request = self.lift_request, None
-                self.lift_goal_seq, self.lift_request_seq = self.lift_request_seq, None
-                self.settled_angle = None
+                self.get_logger().warning('Lift settle timeout (cleared without disconnecting)')
+                self.lift_goal = None
                 self.lift_acknowledged = False
-                self.lift_goal = (angle, now + LIFT_TIMEOUT)
-                self.send(f'A,{angle}')
+            if (self.status_is_fresh(now) and not self.status.calibrating
+                    and (self.clear_pending or self.status.motor_fault)
+                    and now - self.last_clear_at >= 0.4):
+                self.last_clear_at = now
+                self.clear_pending = False
+                self.disarm()
+                self.send('STOP')
+                self.send('CLEAR')
+            if (self.status_is_fresh(now) and not self.status.calibrating
+                    and self.status.lift_fault and now - self.last_clear_at >= 0.4):
+                self.last_clear_at = now
+                self.send('L,3')
+            if (not self.estop and self.status_is_fresh(now) and self.lift_request is not None):
+                if (self.status.calibrating or self.status.lift_fault
+                        or self.status.lift_state in (2, 4, 7, 8)):
+                    self.get_logger().warning('Lift busy/fault; dropping pending lift request without disconnecting')
+                    self.lift_request = self.lift_request_seq = None
+                else:
+                    self.disarm()
+                    angle, self.lift_request = self.lift_request, None
+                    self.lift_goal_seq, self.lift_request_seq = self.lift_request_seq, None
+                    self.settled_angle = None
+                    self.lift_acknowledged = False
+                    self.lift_goal = (angle, now + LIFT_TIMEOUT)
+                    self.send(f'A,{angle}')
 
             if now - self.last_poll >= STATUS_PERIOD:
                 self.last_poll = now
@@ -445,7 +475,7 @@ class V8SerialBridge(Node):
             self.disconnect(now)
 
     def drive(self, now):
-        if (self.estop or self.motor_fault_detail is not None
+        if (self.estop
                 or not self.status_is_fresh(now) or not self.status.drive_ready
                 or self.lift_goal is not None or self.velocity is None
                 or now - self.velocity[0] >= COMMAND_TIMEOUT):
