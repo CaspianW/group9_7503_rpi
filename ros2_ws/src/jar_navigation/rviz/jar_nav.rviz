@@ -1,0 +1,106 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+  - Class: rviz_common/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Plane Cell Count: 100
+    - Class: rviz_default_plugins/Map
+      Enabled: true
+      Name: Map
+      Topic:
+        Depth: 1
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /map
+      Alpha: 0.7
+      Color Scheme: map
+      Draw Behind: false
+    - Class: rviz_default_plugins/TF
+      Enabled: true
+      Name: TF
+      Frame Timeout: 15
+      Marker Scale: 1
+      Show Arrows: true
+    - Class: rviz_default_plugins/LaserScan
+      Enabled: true
+      Name: LaserScan
+      Topic:
+        Depth: 5
+        Reliability Policy: 1
+        Value: /scan
+      Size (Pixels): 3
+      Color Transformer: Intensity
+      Decay Time: 0
+    - Class: rviz_default_plugins/Path
+      Name: Global Plan
+      Topic:
+        Depth: 5
+        Reliability Policy: 1
+        Value: /plan
+      Color: 255; 25; 0
+    - Class: rviz_default_plugins/Path
+      Name: Local Plan
+      Topic:
+        Depth: 5
+        Reliability Policy: 1
+        Value: /local_plan
+      Color: 0; 12; 255
+    - Class: rviz_default_plugins/Path
+      Name: Received Global Plan
+      Topic:
+        Depth: 5
+        Reliability Policy: 1
+        Value: /received_global_plan
+      Color: 0; 255; 0
+    - Class: rviz_default_plugins/Axes
+      Enabled: true
+      Name: base_link
+      Reference Frame: base_link
+      Length: 0.3
+      Radius: 0.03
+  Enabled: true
+  Global Options:
+    Background Color: 48; 48; 48
+    Fixed Frame: map
+    Frame Rate: 5
+  Name: root
+  Tools:
+    - Class: rviz_default_plugins/Interact
+      Hide Inactive Objects: true
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Select
+    - Class: rviz_default_plugins/FocusCamera
+    - Class: rviz_default_plugins/Measure
+      Line color: 128; 128; 0
+    - Class: rviz_default_plugins/SetInitialPose
+      Topic:
+        Depth: 5
+        Reliability Policy: 1
+        Value: /initialpose
+    - Class: rviz_default_plugins/SetGoal
+      Topic:
+        Depth: 5
+        Reliability Policy: 1
+        Value: /goal_pose
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 3.5
+      Focal Point:
+        X: 1.5
+        Y: 1.0
+        Z: 0
+      Name: Current View
+      Near Clip Distance: 0.01
+      Pitch: 1.45
+      Target Frame: <Fixed Frame>
+      Yaw: 0
+  Window Geometry:
+    Height: 600
+    Width: 900

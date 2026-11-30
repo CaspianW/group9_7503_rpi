@@ -1,0 +1,208 @@
+<?xml version="1.0"?>
+<sdf version="1.8">
+  <world name="game_field">
+
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.002</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <plugin filename="gz-sim-physics-system"
+            name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system"
+            name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system"
+            name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system"
+            name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>1 1 1 1</diffuse>
+      <specular>0.5 0.5 0.5 1</specular>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+
+    <!-- Read-only overview for evidence, never subscribed by navigation. -->
+    <model name="evaluation_camera">
+      <static>true</static>
+      <pose>1.51 1.0 2.8 0 1.5707963267948966 1.5707963267948966</pose>
+      <link name="link">
+        <sensor name="overview" type="camera">
+          <topic>overview</topic><update_rate>10</update_rate><always_on>true</always_on>
+          <camera><horizontal_fov>1.2</horizontal_fov>
+            <image><width>640</width><height>480</height><format>R8G8B8</format></image>
+            <clip><near>0.05</near><far>10</far></clip>
+          </camera>
+        </sensor>
+      </link>
+    </model>
+    <!-- Surrounding floor (visual only; the field box below carries
+         the physics). -->
+    <model name="outer_floor">
+      <static>true</static>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>40 40</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.25 0.25 0.25 1</ambient>
+            <diffuse>0.25 0.25 0.25 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Playing field surface (top at z=0). -->
+    <model name="field">
+      <static>true</static>
+      <pose>1.51 1.0 -0.01 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>3.02 2.0 0.02</size></box></geometry>
+          <material>
+            <ambient>0.75 0.75 0.75 1</ambient>
+            <diffuse>0.75 0.75 0.75 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+        </visual>
+        <collision name="collision">
+          <geometry><box><size>3.02 2.0 0.02</size></box></geometry>
+        </collision>
+      </link>
+    </model>
+
+    <!-- Painted start/destination zone markers (visual only). -->
+    <model name="zones">
+      <static>true</static>
+      <link name="link">
+    <visual name="zone_start">
+      <pose>0.3 1.0 0.001 0 0 0</pose>
+      <geometry><box><size>0.6 0.7999999999999999 0.002</size></box></geometry>
+      <material>
+        <ambient>0.2 0.7 0.3 1</ambient>
+        <diffuse>0.2 0.7 0.3 1</diffuse>
+        <specular>0.1 0.1 0.1 1</specular>
+      </material>
+    </visual>
+    <visual name="zone_destination">
+      <pose>2.595 1.0 0.001 0 0 0</pose>
+      <geometry><box><size>0.79 1.4 0.002</size></box></geometry>
+      <material>
+        <ambient>0.25 0.45 0.85 1</ambient>
+        <diffuse>0.25 0.45 0.85 1</diffuse>
+        <specular>0.1 0.1 0.1 1</specular>
+      </material>
+    </visual>
+      </link>
+    </model>
+
+    <!-- Field walls (collide: -2 points per touch in the real game). -->
+    <model name="walls">
+      <static>true</static>
+      <link name="link">
+    <visual name="wall_north">
+      <pose>1.51 2.05 0.25 0 0 0</pose>
+      <geometry><box><size>3.22 0.1 0.5</size></box></geometry>
+      <material>
+        <ambient>0.85 0.65 0.25 1</ambient>
+        <diffuse>0.85 0.65 0.25 1</diffuse>
+        <specular>0.1 0.1 0.1 1</specular>
+      </material>
+    </visual>
+      <collision name="wall_north_col">
+        <pose>1.51 2.05 0.25 0 0 0</pose>
+        <geometry><box><size>3.22 0.1 0.5</size></box></geometry>
+      </collision>
+    <visual name="wall_south">
+      <pose>1.51 -0.05 0.25 0 0 0</pose>
+      <geometry><box><size>3.22 0.1 0.5</size></box></geometry>
+      <material>
+        <ambient>0.85 0.65 0.25 1</ambient>
+        <diffuse>0.85 0.65 0.25 1</diffuse>
+        <specular>0.1 0.1 0.1 1</specular>
+      </material>
+    </visual>
+      <collision name="wall_south_col">
+        <pose>1.51 -0.05 0.25 0 0 0</pose>
+        <geometry><box><size>3.22 0.1 0.5</size></box></geometry>
+      </collision>
+    <visual name="wall_west">
+      <pose>-0.05 1.0 0.25 0 0 0</pose>
+      <geometry><box><size>0.1 2.2 0.5</size></box></geometry>
+      <material>
+        <ambient>0.85 0.65 0.25 1</ambient>
+        <diffuse>0.85 0.65 0.25 1</diffuse>
+        <specular>0.1 0.1 0.1 1</specular>
+      </material>
+    </visual>
+      <collision name="wall_west_col">
+        <pose>-0.05 1.0 0.25 0 0 0</pose>
+        <geometry><box><size>0.1 2.2 0.5</size></box></geometry>
+      </collision>
+    <visual name="wall_east">
+      <pose>3.07 1.0 0.25 0 0 0</pose>
+      <geometry><box><size>0.1 2.2 0.5</size></box></geometry>
+      <material>
+        <ambient>0.85 0.65 0.25 1</ambient>
+        <diffuse>0.85 0.65 0.25 1</diffuse>
+        <specular>0.1 0.1 0.1 1</specular>
+      </material>
+    </visual>
+      <collision name="wall_east_col">
+        <pose>3.07 1.0 0.25 0 0 0</pose>
+        <geometry><box><size>0.1 2.2 0.5</size></box></geometry>
+      </collision>
+      </link>
+    </model>
+
+    <!-- Cargo racks A-D (QR face on the -x side). -->
+    <include>
+      <name>rack_a</name>
+      <pose>1.08 1.62 0 0 0 0</pose>
+      <uri>model://rack_a</uri>
+    </include>
+    <include>
+      <name>rack_b</name>
+      <pose>1.68 0.31 0 0 0 0</pose>
+      <uri>model://rack_b</uri>
+    </include>
+    <include>
+      <name>rack_c</name>
+      <pose>1.88 1.47 0 0 0 0</pose>
+      <uri>model://rack_c</uri>
+    </include>
+    <include>
+      <name>rack_d</name>
+      <pose>1.18 0.61 0 0 0 0</pose>
+      <uri>model://rack_d</uri>
+    </include>
+
+    <!-- QR boards of the start / destination points. -->
+    <include>
+      <name>qr_start</name>
+      <pose>0.6 1.4 0 0 0 -2.356194490192345</pose>
+      <uri>model://qr_start</uri>
+    </include>
+    <include>
+      <name>qr_end</name>
+      <pose>2.2 1.7 0 0 0 -2.356194490192345</pose>
+      <uri>model://qr_end</uri>
+    </include>
+
+    <!-- The robot spawns facing the relocated START board. -->
+    <include>
+      <name>jar_robot</name>
+      <pose>0.29 1.09 0 0 0 0.7853981633974483</pose>
+      <uri>model://jar_robot</uri>
+    </include>
+
+  </world>
+</sdf>

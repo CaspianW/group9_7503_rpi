@@ -1,0 +1,166 @@
+Panels:
+- Class: rviz_common/Displays
+  Name: Displays
+Visualization Manager:
+  Class: ''
+  Enabled: true
+  Displays:
+  - Class: rviz_default_plugins/Grid
+    Name: Grid 0.5m
+    Enabled: true
+    Plane Cell Count: 20
+    Cell Size: 0.5
+  - Class: rviz_default_plugins/Map
+    Name: Live SLAM map
+    Enabled: true
+    Topic:
+      Value: /map
+      Depth: 5
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Durability Policy: Transient Local
+    Alpha: 0.85
+    Color Scheme: map
+    Draw Behind: true
+  - Class: rviz_default_plugins/LaserScan
+    Name: Raw laser (red)
+    Enabled: true
+    Topic:
+      Value: /scan
+      Depth: 5
+      History Policy: Keep Last
+      Reliability Policy: Best Effort
+      Durability Policy: Volatile
+    Size (Pixels): 5
+    Style: Points
+    Color Transformer: FlatColor
+    Color: 255; 70; 70
+    Decay Time: 0.1
+    Queue Size: 10
+  - Class: rviz_default_plugins/LaserScan
+    Name: Filtered laser (yellow)
+    Enabled: true
+    Topic:
+      Value: /scan_filtered
+      Depth: 5
+      History Policy: Keep Last
+      Reliability Policy: Best Effort
+      Durability Policy: Volatile
+    Size (Pixels): 3
+    Style: Points
+    Color Transformer: FlatColor
+    Color: 255; 210; 30
+    Decay Time: 0.1
+    Queue Size: 10
+  - Class: rviz_default_plugins/LaserScan
+    Name: SLAM laser (cyan)
+    Enabled: true
+    Topic:
+      Value: /scan_slam
+      Depth: 5
+      History Policy: Keep Last
+      Reliability Policy: Best Effort
+      Durability Policy: Volatile
+    Size (Pixels): 2
+    Style: Points
+    Color Transformer: FlatColor
+    Color: 0; 255; 255
+    Decay Time: 0.1
+    Queue Size: 10
+  - Class: rviz_default_plugins/Map
+    Name: Global costmap
+    Enabled: true
+    Topic:
+      Value: /global_costmap/costmap
+      Depth: 5
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Durability Policy: Transient Local
+    Alpha: 0.2
+    Color Scheme: costmap
+    Draw Behind: false
+  - Class: rviz_default_plugins/Map
+    Name: Local obstacles
+    Enabled: true
+    Topic:
+      Value: /local_costmap/costmap
+      Depth: 5
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Durability Policy: Transient Local
+    Alpha: 0.3
+    Color Scheme: costmap
+    Draw Behind: false
+  - Class: rviz_default_plugins/Path
+    Name: Global path
+    Enabled: true
+    Topic:
+      Value: /plan
+      Depth: 5
+      History Policy: Keep Last
+      Reliability Policy: Best Effort
+      Durability Policy: Volatile
+    Color: 0; 255; 0
+    Line Style: Lines
+    Line Width: 0.02
+  - Class: rviz_default_plugins/Path
+    Name: Local path
+    Enabled: true
+    Topic:
+      Value: /local_plan
+      Depth: 5
+      History Policy: Keep Last
+      Reliability Policy: Best Effort
+      Durability Policy: Volatile
+    Color: 255; 0; 255
+    Line Style: Lines
+    Line Width: 0.02
+  - Class: rviz_default_plugins/Polygon
+    Name: Robot footprint
+    Enabled: true
+    Topic:
+      Value: /local_costmap/published_footprint
+      Depth: 5
+      History Policy: Keep Last
+      Reliability Policy: Best Effort
+      Durability Policy: Volatile
+    Color: 255; 255; 255
+  - Class: rviz_default_plugins/Axes
+    Name: Robot heading
+    Enabled: true
+    Reference Frame: base_link
+    Length: 0.25
+    Radius: 0.02
+  - Class: rviz_default_plugins/PoseWithCovariance
+    Name: SLAM pose uncertainty
+    Enabled: true
+    Topic:
+      Value: /pose
+      Depth: 5
+      History Policy: Keep Last
+      Reliability Policy: Best Effort
+      Durability Policy: Volatile
+    Shape: Arrow
+    Color: 255; 170; 0
+  Global Options:
+    Fixed Frame: map
+    Background Color: 35; 35; 40
+    Frame Rate: 15
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Name: Online SLAM
+      Scale: 125.0
+      X: 0.8
+      Y: 0.9
+      Angle: 0.0
+      Target Frame: map
+  Tools:
+  - Class: rviz_default_plugins/Interact
+  - Class: rviz_default_plugins/MoveCamera
+  - Class: rviz_default_plugins/Select
+Window Geometry:
+  Height: 720
+  Width: 960
+  X: 0
+  Y: 0

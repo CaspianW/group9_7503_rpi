@@ -1,0 +1,59 @@
+{
+  "mode": "full",
+  "success": true,
+  "wall_seconds": 499.094323836267,
+  "physical": {
+    "success": true,
+    "terminal": "DONE",
+    "elapsed_s": 155.262,
+    "delivered": [
+      "rack_a",
+      "rack_b",
+      "rack_c",
+      "rack_d"
+    ],
+    "wall_contacts": [],
+    "floor_touches": [],
+    "confirmed_qr": [
+      "END",
+      "RACKA_4X6M",
+      "RACKB_AM9L",
+      "RACKC_K8Y3",
+      "RACKD_R983"
+    ],
+    "racks": {
+      "rack_a": {
+        "x": 2.363553029665089,
+        "y": 1.4498811292782592,
+        "z": -7.733666501542942e-07,
+        "delivered": true,
+        "attached": false,
+        "min_transport_clearance": 0.02774213835615163
+      },
+      "rack_b": {
+        "x": 2.7105895442968833,
+        "y": 1.4497153592198702,
+        "z": -3.9087712694724686e-07,
+        "delivered": true,
+        "attached": false,
+        "min_transport_clearance": 0.028161468160293884
+      },
+      "rack_c": {
+        "x": 2.365083656193999,
+        "y": 0.5715783920411119,
+        "z": -8.310176400087468e-07,
+        "delivered": true,
+        "attached": false,
+        "min_transport_clearance": 0.028124239912081187
+      },
+      "rack_d": {
+        "x": 2.712143428141866,
+        "y": 0.5707899927041254,
+        "z": -9.887143313841992e-08,
+        "delivered": true,
+        "attached": false,
+        "min_transport_clearance": 0.028389651641061
+      }
+    }
+  }
+}

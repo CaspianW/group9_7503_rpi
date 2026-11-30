@@ -1,0 +1,92 @@
+mission_control:
+  ros__parameters:
+    use_sim_time: true
+    sim_mode: true
+    # Cold Gazebo startup can take minutes on a CPU-limited cloud instance.
+    boot_timeout_s: 600.0
+    sim_wall_timeout_scale: 500.0
+    start_pose:
+    - 0.29
+    - 1.09
+    - 0.7853981633974483
+    # Pass west of the START pillar before turning toward the racks.
+    use_start_exit_pose: true
+    start_exit_pose: [0.31, 1.66, 0.0]
+    rack_a_view_left_m: 0.08
+    end_pose:
+    - 2.4
+    - 0.55
+    - 0.0
+    rack_names:
+    - A
+    - B
+    - C
+    - D
+    rack_qr_prefixes:
+    - RACKA_
+    - RACKB_
+    - RACKC_
+    - RACKD_
+    rack_x:
+    - 1.08
+    - 1.68
+    - 1.88
+    - 1.18
+    rack_y:
+    - 1.62
+    - 0.31
+    - 1.47
+    - 0.61
+    rack_yaw:
+    - 0.0
+    - 3.141592653589793
+    - 0.0
+    - 3.141592653589793
+    rack_codes:
+    - RACKA_4X6M
+    - RACKB_AM9L
+    - RACKC_K8Y3
+    - RACKD_R983
+    drop_x:
+    - 2.67
+    - 2.67
+    - 2.32
+    - 2.32
+    drop_y:
+    - 0.55
+    - 1.45
+    - 0.55
+    # Leave room for the loaded footprint and laser map margin at the END pole.
+    - 1.29
+    drop_yaw:
+    - 3.141592653589793
+    - 3.141592653589793
+    - 3.141592653589793
+    - 3.141592653589793
+    end_view_pose:
+    - 1.9
+    - 1.4
+    - 0.7853981633974483
+    use_drop_wall_localization: true
+    online_drop_wall_localization: true
+    online_drop_stage_in_aisle: true
+    rack_lidar_closed_loop: true
+    online_drop_field_width_m: 2.0
+    direct_drop_navigation: true
+    schedule_turn_cost_m_per_rad: 0.35
+    drop_max_xy_sigma_m: 0.03
+    drop_max_yaw_sigma_rad: 0.08
+    drop_max_amcl_age_s: 1.0
+    drop_wall_offset: 3.02
+    end_wall_normal_yaw: 0.0
+    qr_search_timeout_s: 1.0
+    game_duration_s: 180.0
+    dock_distance: 0.46
+    # Clear the dropped rack's rear-corner costmap cells before turning out.
+    exit_distance: 0.38
+    lifter_down_angle: 0
+    lifter_contact_angle: 74
+    lifter_up_angle: 90
+    require_lift_feedback: true
+    camera_x: 0.1476
+    camera_y: -0.005

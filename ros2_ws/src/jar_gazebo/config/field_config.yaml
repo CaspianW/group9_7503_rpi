@@ -1,0 +1,85 @@
+world_name: game_field
+field:
+  size_x: 3.02
+  size_y: 2.0
+  wall_thickness: 0.1
+  wall_height: 0.5
+zones:
+  start:
+    x_min: 0.0
+    x_max: 0.6
+    y_min: 0.6
+    y_max: 1.4
+  destination:
+    x_min: 2.2
+    x_max: 2.99
+    y_min: 0.3
+    y_max: 1.7
+racks:
+  A:
+    x: 1.08
+    y: 1.62
+    qr: RACKA_4X6M
+  B:
+    x: 1.68
+    y: 0.31
+    qr: RACKB_AM9L
+  C:
+    x: 1.88
+    y: 1.47
+    qr: RACKC_K8Y3
+  D:
+    x: 1.18
+    y: 0.61
+    qr: RACKD_R983
+rack:
+  size_x: 0.147
+  size_y: 0.366
+boards:
+  start:
+    x: 0.6
+    y: 1.4
+    z: 0.18
+    yaw: -2.356194490192345
+    size: 0.085
+    face: +x
+    qr: START
+  end:
+    x: 2.2
+    y: 1.7
+    z: 0.135
+    size: 0.105
+    face: +x
+    qr: END
+    yaw: -2.356194490192345
+robot_spawn:
+  x: 0.29
+  y: 1.09
+  yaw: 0.7853981633974483
+mission:
+  end_view_pose:
+  - 1.9
+  - 1.4
+  - 0.7853981633974483
+  drop_poses:
+  - - 2.67
+    - 0.55
+    - 3.141592653589793
+  - - 2.67
+    - 1.45
+    - 3.141592653589793
+  - - 2.32
+    - 0.55
+    - 3.141592653589793
+  - - 2.32
+    - 1.29
+    - 3.141592653589793
+  approach_offset_x: 0.0
+  blind_approach_dist: 0.36
+  end_pose:
+    x: 2.4
+    y: 0.55
+    yaw: 0.0
+  end_y_spacing: 0.9
+  end_col_x_gap: 0.3
+  release_backup_dist: 0.25

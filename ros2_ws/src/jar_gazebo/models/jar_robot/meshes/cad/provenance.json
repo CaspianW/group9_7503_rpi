@@ -1,0 +1,26 @@
+{
+  "cad_length_unit": "mm",
+  "mesh_length_unit": "m",
+  "cad_to_base": "x=(X-156.89)/1000; y=-(Z-137.74)/1000; z=(Y-100.1162)/1000",
+  "solids_each_state": 52,
+  "lift_travel_m": 0.10006,
+  "status": "Integrated CAD kinematic simulation model; acceptance evidence is in docs/VALIDATION.md",
+  "model_type": "kinematic surrogate",
+  "mechanical_axle_spacing_m": 0.165,
+  "effective_contact_separation_m": 0.225,
+  "wheel_contact_width_m": 0.001,
+  "laser_mount_m": [
+    0.10819,
+    -0.0049,
+    0.094
+  ],
+  "camera_mount_m": [
+    0.1476,
+    -0.005,
+    0.1219
+  ],
+  "step_sha256": {
+    "1-robot_raised.STEP": "c3be23f848766d33a625bd968f7210493dd3f4913a5e2b28264a496e80b4a669",
+    "2-robot_lowered.STEP": "6c0446c751026c9dfbd51458cbbdc8c31abfedd0db93d44e6da1d0bf4e628f1b"
+  }
+}

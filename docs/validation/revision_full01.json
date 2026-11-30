@@ -1,0 +1,165 @@
+{
+  "mode": "full",
+  "success": false,
+  "wall_seconds": 191.2467888072133,
+  "physical": {
+    "success": false,
+    "terminal": "FAILED",
+    "elapsed_s": 46.438,
+    "delivered": [
+      "rack_a"
+    ],
+    "wall_contacts": [],
+    "floor_touches": [],
+    "confirmed_qr": [
+      "RACKA_4X6M"
+    ],
+    "racks": {
+      "rack_a": {
+        "x": 2.712725858303047,
+        "y": 0.5713195514627677,
+        "z": -9.885624846374227e-08,
+        "delivered": true,
+        "attached": false,
+        "min_transport_clearance": 0.028595733590595862
+      },
+      "rack_b": {
+        "x": 1.6799994680753292,
+        "y": 0.3099988739472942,
+        "z": -8.206640142356667e-07,
+        "delivered": false,
+        "attached": false,
+        "min_transport_clearance": null
+      },
+      "rack_c": {
+        "x": 1.8800004934959027,
+        "y": 1.4699986971505514,
+        "z": -6.666448800874031e-07,
+        "delivered": false,
+        "attached": false,
+        "min_transport_clearance": null
+      },
+      "rack_d": {
+        "x": 1.179999733287563,
+        "y": 0.6099993159372915,
+        "z": -6.66223727396858e-07,
+        "delivered": false,
+        "attached": false,
+        "min_transport_clearance": null
+      }
+    },
+    "end_scan_count": 0,
+    "end_before_delivery": false,
+    "self_filter": {
+      "loaded": true,
+      "error": "",
+      "path": "/workspace/evidence/revision_map01/measured.self_filter.yaml",
+      "sha256": "6e6e035952ba9b8c7bc8f9f5b73e4b918aa25e52c43335f865d0f4198cd8fb19",
+      "masked_bins": 37,
+      "masked_returns": 17860
+    }
+  },
+  "recording": {
+    "mode": "full",
+    "complete": false,
+    "encoder_exit_code": 0,
+    "fps": 10,
+    "frames": 494,
+    "duration_seconds": 49.4,
+    "first_ros_stamp": 0.004,
+    "last_ros_stamp": 49.4,
+    "source_frames": 468,
+    "max_source_gap_seconds": 0.4,
+    "events": [
+      {
+        "state": "WAIT_START",
+        "time": 0.634
+      },
+      {
+        "state": "START",
+        "time": 0.674,
+        "camera_stamp": 0.6000000000000001
+      },
+      {
+        "state": "READY",
+        "time": 0.674
+      },
+      {
+        "state": "NAVIGATE",
+        "time": 0.674,
+        "target": "rack A",
+        "x": 0.6200000000000001,
+        "y": 1.62
+      },
+      {
+        "state": "CONFIRM_QR",
+        "time": 7.5600000000000005,
+        "expected": "RACKA_4X6M"
+      },
+      {
+        "state": "QR_CONFIRMED",
+        "time": 7.996,
+        "code": "RACKA_4X6M"
+      },
+      {
+        "state": "DOCK",
+        "time": 7.996,
+        "rack": "A"
+      },
+      {
+        "state": "LIFT",
+        "time": 12.040000000000001,
+        "rack": "A"
+      },
+      {
+        "state": "NAVIGATE",
+        "time": 13.504000000000001,
+        "target": "unloading staging",
+        "x": 2.5,
+        "y": 1.0
+      },
+      {
+        "state": "WALL_FIX",
+        "time": 22.696,
+        "x": 2.461339800212715,
+        "y": 0.9894413843842705,
+        "yaw": 0.003969270089094432
+      },
+      {
+        "state": "NAVIGATE",
+        "time": 23.696,
+        "target": "drop slot 0",
+        "x": 2.72,
+        "y": 0.55
+      },
+      {
+        "state": "RELEASE",
+        "time": 32.260000000000005,
+        "rack": "A"
+      },
+      {
+        "state": "DELIVERED",
+        "time": 35.760000000000005,
+        "rack": "A"
+      },
+      {
+        "state": "NAVIGATE",
+        "time": 35.760000000000005,
+        "target": "rack B",
+        "x": 1.22,
+        "y": 0.31
+      },
+      {
+        "state": "NAV_RETRY",
+        "time": 44.502,
+        "target": "rack B"
+      },
+      {
+        "state": "FAILED",
+        "time": 47.038000000000004,
+        "reason": "Nav2 failed rack B",
+        "carrying": false
+      }
+    ]
+  }
+}

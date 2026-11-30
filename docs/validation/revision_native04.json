@@ -1,0 +1,472 @@
+{
+  "mode": "native",
+  "success": true,
+  "wall_seconds": 364.24748426675797,
+  "physical": {
+    "success": true,
+    "terminal": "DONE",
+    "elapsed_s": 165.082,
+    "delivered": [
+      "rack_a",
+      "rack_b",
+      "rack_c",
+      "rack_d"
+    ],
+    "wall_contacts": [],
+    "floor_touches": [],
+    "confirmed_qr": [
+      "END",
+      "RACKA_4X6M",
+      "RACKB_AM9L",
+      "RACKC_K8Y3",
+      "RACKD_R983"
+    ],
+    "racks": {
+      "rack_a": {
+        "x": 2.7084569480084566,
+        "y": 0.5702070814661121,
+        "z": -8.311355249145405e-07,
+        "delivered": true,
+        "attached": false,
+        "min_transport_clearance": 0.028621953622802072
+      },
+      "rack_b": {
+        "x": 2.3655288166673145,
+        "y": 1.4504329984439521,
+        "z": -7.732044091955351e-07,
+        "delivered": true,
+        "attached": false,
+        "min_transport_clearance": 0.028315649615374142
+      },
+      "rack_c": {
+        "x": 2.3643157063716247,
+        "y": 0.5714751300429362,
+        "z": -1.136036304550323e-07,
+        "delivered": true,
+        "attached": false,
+        "min_transport_clearance": 0.02817864248362342
+      },
+      "rack_d": {
+        "x": 2.7093689409234907,
+        "y": 1.450206222490184,
+        "z": -1.1235684278791193e-07,
+        "delivered": true,
+        "attached": false,
+        "min_transport_clearance": 0.028103160674705915
+      }
+    },
+    "end_scan_count": 1,
+    "end_before_delivery": false,
+    "self_filter": {
+      "loaded": true,
+      "error": "",
+      "path": "/workspace/maps/sim_body.self_filter.yaml",
+      "sha256": "6c102f3b1b00659762db961bef45c6cd4054460653d2f91f306e3ced93048995",
+      "masked_bins": 37,
+      "masked_returns": 63080
+    }
+  },
+  "expected_profile_sha256": "6c102f3b1b00659762db961bef45c6cd4054460653d2f91f306e3ced93048995",
+  "recording": {
+    "mode": "native",
+    "complete": true,
+    "encoder_exit_code": 0,
+    "fps": 10,
+    "frames": 1680,
+    "duration_seconds": 168.0,
+    "first_ros_stamp": 0.1,
+    "last_ros_stamp": 168.0,
+    "source_frames": 1597,
+    "max_source_gap_seconds": 0.30000000000001137,
+    "events": [
+      {
+        "state": "START",
+        "time": 0.48800000000000004,
+        "camera_stamp": 0.4
+      },
+      {
+        "state": "WAIT_START",
+        "time": 0.68
+      },
+      {
+        "state": "READY",
+        "time": 0.68
+      },
+      {
+        "state": "PICKUP_PLAN",
+        "time": 0.68,
+        "order": [
+          "A",
+          "D",
+          "C",
+          "B"
+        ]
+      },
+      {
+        "state": "NAVIGATE",
+        "time": 0.68,
+        "target": "rack A",
+        "x": 0.6200000000000001,
+        "y": 1.62
+      },
+      {
+        "state": "CONFIRM_QR",
+        "time": 7.840000000000001,
+        "expected": "RACKA_4X6M"
+      },
+      {
+        "state": "QR_CONFIRMED",
+        "time": 8.184000000000001,
+        "code": "RACKA_4X6M"
+      },
+      {
+        "state": "ALIGN",
+        "time": 8.184000000000001,
+        "lateral": 0.01786193121307389,
+        "distance": 0.47299857592856454
+      },
+      {
+        "state": "CONFIRM_QR",
+        "time": 9.002,
+        "expected": "RACKA_4X6M"
+      },
+      {
+        "state": "QR_CONFIRMED",
+        "time": 9.378,
+        "code": "RACKA_4X6M"
+      },
+      {
+        "state": "DOCK",
+        "time": 9.378,
+        "rack": "A"
+      },
+      {
+        "state": "LIFT",
+        "time": 13.260000000000002,
+        "rack": "A"
+      },
+      {
+        "state": "NAVIGATE",
+        "time": 14.704,
+        "target": "unloading staging",
+        "x": 2.5,
+        "y": 1.0
+      },
+      {
+        "state": "WALL_FIX",
+        "time": 23.998,
+        "x": 2.462696273273599,
+        "y": 0.9888759518839567,
+        "yaw": 0.006411621319280684
+      },
+      {
+        "state": "NAVIGATE",
+        "time": 25.0,
+        "target": "drop slot 0",
+        "x": 2.72,
+        "y": 0.55
+      },
+      {
+        "state": "RELEASE",
+        "time": 33.660000000000004,
+        "rack": "A"
+      },
+      {
+        "state": "DELIVERED",
+        "time": 37.160000000000004,
+        "rack": "A"
+      },
+      {
+        "state": "PICKUP_PLAN",
+        "time": 37.160000000000004,
+        "order": [
+          "D",
+          "C",
+          "B"
+        ]
+      },
+      {
+        "state": "NAVIGATE",
+        "time": 37.160000000000004,
+        "target": "rack D",
+        "x": 0.72,
+        "y": 0.61
+      },
+      {
+        "state": "CONFIRM_QR",
+        "time": 48.36000000000001,
+        "expected": "RACKD_R983"
+      },
+      {
+        "state": "QR_CONFIRMED",
+        "time": 48.666000000000004,
+        "code": "RACKD_R983"
+      },
+      {
+        "state": "ALIGN",
+        "time": 48.666000000000004,
+        "lateral": -0.051427783909781644,
+        "distance": 0.4307645845611977
+      },
+      {
+        "state": "CONFIRM_QR",
+        "time": 49.96,
+        "expected": "RACKD_R983"
+      },
+      {
+        "state": "QR_CONFIRMED",
+        "time": 50.28,
+        "code": "RACKD_R983"
+      },
+      {
+        "state": "DOCK",
+        "time": 50.28,
+        "rack": "D"
+      },
+      {
+        "state": "LIFT",
+        "time": 54.220000000000006,
+        "rack": "D"
+      },
+      {
+        "state": "NAVIGATE",
+        "time": 55.704,
+        "target": "unloading staging",
+        "x": 2.5,
+        "y": 1.0
+      },
+      {
+        "state": "WALL_FIX",
+        "time": 63.28,
+        "x": 2.4602973539496658,
+        "y": 0.9920457520584983,
+        "yaw": 0.0012830216284154827
+      },
+      {
+        "state": "NAVIGATE",
+        "time": 64.28200000000001,
+        "target": "drop slot 1",
+        "x": 2.72,
+        "y": 1.45
+      },
+      {
+        "state": "RELEASE",
+        "time": 73.30000000000001,
+        "rack": "D"
+      },
+      {
+        "state": "DELIVERED",
+        "time": 76.86,
+        "rack": "D"
+      },
+      {
+        "state": "PICKUP_PLAN",
+        "time": 76.86,
+        "order": [
+          "C",
+          "B"
+        ]
+      },
+      {
+        "state": "NAVIGATE",
+        "time": 76.86,
+        "target": "rack C",
+        "x": 1.42,
+        "y": 1.47
+      },
+      {
+        "state": "CONFIRM_QR",
+        "time": 87.26,
+        "expected": "RACKC_K8Y3"
+      },
+      {
+        "state": "QR_CONFIRMED",
+        "time": 87.586,
+        "code": "RACKC_K8Y3"
+      },
+      {
+        "state": "ALIGN",
+        "time": 87.586,
+        "lateral": 0.032231055679211584,
+        "distance": 0.435216957767808
+      },
+      {
+        "state": "CONFIRM_QR",
+        "time": 88.68,
+        "expected": "RACKC_K8Y3"
+      },
+      {
+        "state": "QR_CONFIRMED",
+        "time": 89.098,
+        "code": "RACKC_K8Y3"
+      },
+      {
+        "state": "DOCK",
+        "time": 89.098,
+        "rack": "C"
+      },
+      {
+        "state": "LIFT",
+        "time": 93.04,
+        "rack": "C"
+      },
+      {
+        "state": "NAVIGATE",
+        "time": 94.50200000000001,
+        "target": "unloading staging",
+        "x": 2.5,
+        "y": 1.0
+      },
+      {
+        "state": "WALL_FIX",
+        "time": 100.39800000000001,
+        "x": 2.4648413133502913,
+        "y": 1.015175096291248,
+        "yaw": -0.006586013287212544
+      },
+      {
+        "state": "NAVIGATE",
+        "time": 101.4,
+        "target": "drop slot 2",
+        "x": 2.37,
+        "y": 0.55
+      },
+      {
+        "state": "RELEASE",
+        "time": 112.34,
+        "rack": "C"
+      },
+      {
+        "state": "DELIVERED",
+        "time": 115.86000000000001,
+        "rack": "C"
+      },
+      {
+        "state": "PICKUP_PLAN",
+        "time": 115.86000000000001,
+        "order": [
+          "B"
+        ]
+      },
+      {
+        "state": "NAVIGATE",
+        "time": 115.86000000000001,
+        "target": "rack B",
+        "x": 1.22,
+        "y": 0.31
+      },
+      {
+        "state": "CONFIRM_QR",
+        "time": 125.84,
+        "expected": "RACKB_AM9L"
+      },
+      {
+        "state": "QR_CONFIRMED",
+        "time": 126.19600000000001,
+        "code": "RACKB_AM9L"
+      },
+      {
+        "state": "ALIGN",
+        "time": 126.19600000000001,
+        "lateral": -0.05005102429011332,
+        "distance": 0.43312284170442994
+      },
+      {
+        "state": "CONFIRM_QR",
+        "time": 127.48,
+        "expected": "RACKB_AM9L"
+      },
+      {
+        "state": "QR_CONFIRMED",
+        "time": 127.79,
+        "code": "RACKB_AM9L"
+      },
+      {
+        "state": "DOCK",
+        "time": 127.79,
+        "rack": "B"
+      },
+      {
+        "state": "LIFT",
+        "time": 131.72,
+        "rack": "B"
+      },
+      {
+        "state": "NAVIGATE",
+        "time": 133.204,
+        "target": "unloading staging",
+        "x": 2.5,
+        "y": 1.0
+      },
+      {
+        "state": "WALL_FIX",
+        "time": 141.494,
+        "x": 2.466639144208008,
+        "y": 1.0188983623739176,
+        "yaw": -0.007350865856325417
+      },
+      {
+        "state": "NAVIGATE",
+        "time": 142.496,
+        "target": "drop slot 3",
+        "x": 2.37,
+        "y": 1.45
+      },
+      {
+        "state": "RELEASE",
+        "time": 154.202,
+        "rack": "B"
+      },
+      {
+        "state": "DELIVERED",
+        "time": 157.76000000000002,
+        "rack": "B"
+      },
+      {
+        "state": "NAVIGATE",
+        "time": 157.76000000000002,
+        "target": "final END view",
+        "x": 2.5,
+        "y": 1.0
+      },
+      {
+        "state": "FINISH_SCAN",
+        "time": 165.102,
+        "delivered": [
+          "A",
+          "D",
+          "C",
+          "B"
+        ]
+      },
+      {
+        "state": "CONFIRM_QR",
+        "time": 165.102,
+        "expected": "END"
+      },
+      {
+        "state": "QR_CONFIRMED",
+        "time": 165.48000000000002,
+        "code": "END"
+      },
+      {
+        "state": "DONE",
+        "time": 165.48000000000002,
+        "delivered": [
+          "A",
+          "D",
+          "C",
+          "B"
+        ]
+      }
+    ]
+  },
+  "video_check": {
+    "decoded_frames": 1680,
+    "fps": 10.0,
+    "width": 1280,
+    "height": 720,
+    "duration_seconds": 168.0,
+    "sha256": "1d80264dc233237c34fadb1e6f314f4a8368ef2e10cc4f6cb90a5a9c565cc67b"
+  }
+}

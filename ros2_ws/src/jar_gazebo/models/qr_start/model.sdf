@@ -1,0 +1,52 @@
+<?xml version="1.0"?>
+<sdf version="1.8">
+  <model name="qr_start">
+    <static>true</static>
+    <link name="body">
+      <visual name="board">
+        <pose>0 0 0.18 0 0 0</pose>
+        <geometry>
+          <plane>
+            <normal>1 0 0</normal>
+            <size>0.085 0.085</size>
+          </plane>
+        </geometry>
+        <material>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <pbr>
+            <metal>
+              <albedo_map>model://qr_start/qr_start.png</albedo_map>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <visual name="pole">
+        <pose>-0.02 0 0.06874999999999999 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.008</radius>
+            <length>0.13749999999999998</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.3 0.3 0.3 1</ambient>
+          <diffuse>0.3 0.3 0.3 1</diffuse>
+        </material>
+      </visual>
+      <collision name="pole_col">
+        <pose>-0.02 0 0.06874999999999999 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.008</radius>
+            <length>0.13749999999999998</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <collision name="board_col">
+        <pose>0 0 0.18 0 0 0</pose>
+        <geometry><box><size>0.004 0.085 0.085</size></box></geometry>
+      </collision>
+    </link>
+  </model>
+</sdf>

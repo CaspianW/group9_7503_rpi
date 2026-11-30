@@ -1,0 +1,10 @@
+{
+  "enabled": true,
+  "frame": "base_link",
+  "x_m": [0.000, 0.220],
+  "y_m": [0.000, 0.220],
+  "range_m": [0.000, 0.100],
+  "authorization": "User explicitly requested ignoring the recorded near-body echoes on 2026-11-30",
+  "evidence": ["auto_v2_lmAbYe", "auto_v2_wAY5Mu", "auto_v2_NjkJyt"],
+  "scope": "User authorized all new near-body echoes to be ignored: laser ranges at most 0.10m inside this bounded base-frame envelope; all longer scan returns and map checks remain active"
+}

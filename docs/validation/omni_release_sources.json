@@ -1,0 +1,10 @@
+{
+  "purpose": "Release source fingerprints (LF normalized); runtime controller dumps and used YAML are preserved in raw run bundles.",
+  "files": {
+    "ros2_ws/src/jar_gazebo/config/nav2_omni.yaml": "58c759a259acc214a5207dcf73ca00524633e297d4252d86cdd3bdc92578d1d4",
+    "ros2_ws/src/jar_navigation/config/nav2_omni.yaml": "4f9f6924590472b071168a51402c6b2a660f3d05e0114343ff9c0f3c3a434eaf",
+    "ros2_ws/src/jar_navigation/jar_navigation/safety.py": "9e8bd79af62e0ab03de1d380699075d7c08e2248aedd3cea611e3e0fb96b37d0",
+    "ros2_ws/src/jar_navigation/jar_navigation/supervisor.py": "90c62482ac1d051b2c1549535189897c8bb88471eea981be76d0f6d361cddfbb",
+    "ros2_ws/src/jar_mission_control/jar_mission_control/mission_node.py": "ad9496e5af47a7723896e7f2e612ba169b5f131dbccb5c80535bbbcc5add8123"
+  }
+}

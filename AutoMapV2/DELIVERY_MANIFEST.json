@@ -1,0 +1,204 @@
+{
+  "name": "AutoMap V2 local candidate",
+  "reference_commit": "19c1f31155535dc4ca54c615f43635226b41e4cc",
+  "pi_source_snapshot": "2026-11-30T10:53:04+08:00",
+  "generated_at": "2026-11-30T11:38:08.684133+08:00",
+  "tests": 28,
+  "static_route_legs": 29,
+  "nominal_simulation_success": true,
+  "nominal_simulation_seconds": 406.1499999997656,
+  "hardware_verified": false,
+  "uploaded_to_pi": false,
+  "files": [
+    {
+      "path": "auto_v2/__init__.py",
+      "bytes": 72,
+      "sha256": "6852466852d0e7f1827d56801c94a35c9957ff6b72f2e5d2bfaba9360cd0319c"
+    },
+    {
+      "path": "auto_v2/__main__.py",
+      "bytes": 2221,
+      "sha256": "faf712d187832369f401daa088d066e6f8f5ead01974bced2a370d4cbac84bde"
+    },
+    {
+      "path": "auto_v2/controller.py",
+      "bytes": 4267,
+      "sha256": "a5154e03f6bfc8a82152a00631c7d832742c9f93bc01b8dc04c71fbf8781f0d5"
+    },
+    {
+      "path": "auto_v2/feedback.py",
+      "bytes": 783,
+      "sha256": "abc2823abba6c5c68c68adbefe612729e3f3654bbcbcee34e70bc60b3d30fa44"
+    },
+    {
+      "path": "auto_v2/geometry.py",
+      "bytes": 2873,
+      "sha256": "4caa8da805c51c2f9720215723e37cbe4bac368310a236c5ebc9cda237ab379f"
+    },
+    {
+      "path": "auto_v2/hardware/__init__.py",
+      "bytes": 70,
+      "sha256": "95af7fcd3e552e345081967daf8713d7d2e7ca11d556432df630034c21636333"
+    },
+    {
+      "path": "auto_v2/hardware/rack_fit.py",
+      "bytes": 5346,
+      "sha256": "8fd689cc301d3cc3c3002e488468c4a36ea555a4a241ca81b4a45f8d0c1a6cd4"
+    },
+    {
+      "path": "auto_v2/hardware/start_fit.py",
+      "bytes": 12439,
+      "sha256": "de4a467854d29372396105493a5c8eb7b0d6d62b094beba7d80f82f1f8814e33"
+    },
+    {
+      "path": "auto_v2/mission.py",
+      "bytes": 11774,
+      "sha256": "e8d76c6fe88f85b04e7a5545d28f5484b35e3f06f35e1d724b949efd39a78978"
+    },
+    {
+      "path": "auto_v2/planner.py",
+      "bytes": 6341,
+      "sha256": "aee39ff896f9f5334f720a07fa0dcdd5f599ac2a36fc5dfaa22e3fee9b07f23c"
+    },
+    {
+      "path": "auto_v2/render.py",
+      "bytes": 5884,
+      "sha256": "9aa5dce0554e09c667154f97e938bc5b06adffe76aee9876e9f6a5252975705c"
+    },
+    {
+      "path": "auto_v2/ros.py",
+      "bytes": 20941,
+      "sha256": "27c19422a8309204036a3b4ee01872faf5fec5bf78657962587897bb5e09ddb5"
+    },
+    {
+      "path": "auto_v2/simulation.py",
+      "bytes": 2541,
+      "sha256": "15d0cfe072c0344c19ac55dc9c039bbe2f13550c4287030886c0b79983fd6388"
+    },
+    {
+      "path": "auto_v2/world.py",
+      "bytes": 5846,
+      "sha256": "7a0bcf5b886314d8abcfba1d5a61c32129c20244975ce664be3cfb80e34d07f0"
+    },
+    {
+      "path": "config/field.pgm",
+      "bytes": 15621,
+      "sha256": "a55aeeecc599efa938de89a9133982473183aab730d9d6148b11be7298003297"
+    },
+    {
+      "path": "config/field.yaml",
+      "bytes": 127,
+      "sha256": "d37b0e7cad3e545fc4d3249dafe4b4f0e2e29e6f48391f4a6e70495f8d54e366"
+    },
+    {
+      "path": "config/fixed_route.json",
+      "bytes": 48323,
+      "sha256": "53091efb51f7ee5054bceb92f98b4f45611d2e93c2fae7b3afbe5491dccf7340"
+    },
+    {
+      "path": "config/localization.yaml",
+      "bytes": 1012,
+      "sha256": "3331824b2240a81cc2ac0ee8e692d55ff97e660fb79a636aecb1d88a4382bdc1"
+    },
+    {
+      "path": "config/pi_snapshot_auto_mapping.yaml",
+      "bytes": 359,
+      "sha256": "855b686657f3c57f7d580560335886aa17ff10977fe6021e1fdfe6d9aa4c8cab"
+    },
+    {
+      "path": "config/pi_snapshot_camera.yaml",
+      "bytes": 322,
+      "sha256": "65b1d4cbba5ced4c37028fab1e017b6e513a2cdf3bd5687bcea20f3256ff6e1b"
+    },
+    {
+      "path": "config/pi_snapshot_pi.yaml",
+      "bytes": 561,
+      "sha256": "aa9ceb1195e76345aee738298898e1f095464fa61756cc75da06f66825668e17"
+    },
+    {
+      "path": "config/source_manifest.json",
+      "bytes": 944,
+      "sha256": "7f61d4cb691d32f9fc3d2eb8be2acd0e194579d95070d226b3a8661b8ba723ac"
+    },
+    {
+      "path": "DESIGN.md",
+      "bytes": 4786,
+      "sha256": "fd8ae7039e9f27c6f20c97e8c57bb0e59ff86b209dbca8195a3ef437896c54ed"
+    },
+    {
+      "path": "enter_v2.sh",
+      "bytes": 232,
+      "sha256": "4e1d4f8e655a8ea62ec594386c149d9e963beb03bd6f6a935b641f208f7d1072"
+    },
+    {
+      "path": "launch/platform.launch.py",
+      "bytes": 2628,
+      "sha256": "cc7dff7ffb77c6c58a09ff6b807b03ddccc9b3689c5733df7d183580281ba428"
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 376,
+      "sha256": "8b86e62b786e762fe561c3e2935b7eca1ca5e04151c8689b891292ca3769b2d0"
+    },
+    {
+      "path": "README.md",
+      "bytes": 6095,
+      "sha256": "6f0c9fa88b7c8ccc48d8553c637a6d941311accf800a735c3618e5e93fae3de1"
+    },
+    {
+      "path": "reports/nominal/plan.json",
+      "bytes": 23888,
+      "sha256": "0792ff0d6c9bcc302eefc42bd5c33f6ff3b9e1a805b3595ff38130dcbd56feae"
+    },
+    {
+      "path": "reports/nominal/report.html",
+      "bytes": 10217,
+      "sha256": "c4bc80d26d0b0e6fe5b3467f182909dea4c3e2059914f2f3de2ae878869b41e9"
+    },
+    {
+      "path": "reports/nominal/route.png",
+      "bytes": 107544,
+      "sha256": "d7efd120e88f4805bed99bb67d521fcd1c526e9d984c6aa978bb7c5bcfb05166"
+    },
+    {
+      "path": "reports/nominal/route.svg",
+      "bytes": 8850,
+      "sha256": "6f783f2811cb8417672d814d6153bed2e621aabbe1800beaaca2fbd5e1a94634"
+    },
+    {
+      "path": "reports/nominal/simulation.json",
+      "bytes": 30231,
+      "sha256": "1b08b4faecb764fe0fc748605a4e41c556dd1c4755e147976b57896ea8fda2f5"
+    },
+    {
+      "path": "reports/nominal/trajectory.json",
+      "bytes": 832802,
+      "sha256": "266f3ee0df7f314b5512db056ea41504464b33adda2cab19fc0a3c551c48461e"
+    },
+    {
+      "path": "reports/test-results.txt",
+      "bytes": 3484,
+      "sha256": "4ae1f7f5a5e42528a0f26b3e876bef73a36e5a7d171d9a5d0546d82598a7f8d7"
+    },
+    {
+      "path": "reports/validation.json",
+      "bytes": 264,
+      "sha256": "1ed8086743fa63cbbe3912461ddaf18a426231459b270848985552eac1e2fa32"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 36,
+      "sha256": "b8fa015c157a2cc027af2168108d6873b1524833a3c6f69bc0a6ae02fd727858"
+    },
+    {
+      "path": "run_ros_v2.sh",
+      "bytes": 2901,
+      "sha256": "02a8bfc4c7a89d2806c9834ab2a27e8751d7e74be331ec5da57f40574e114405"
+    },
+    {
+      "path": "tests/test_core.py",
+      "bytes": 10061,
+      "sha256": "c438a77e3417feb089732c9271111148b25dafd369b20061646e2ad63f887adc"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+run/
+__pycache__/
+*.pyc
+*.bak_*
+.backups/
+.blue-start-*/
+.waypoint-*/
+.x-wheel-*/
+*.tgz
+*.db3
+*.mcap
+*.zip

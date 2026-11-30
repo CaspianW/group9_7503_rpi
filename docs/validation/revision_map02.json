@@ -1,0 +1,12 @@
+{
+  "success": true,
+  "width": 177,
+  "height": 176,
+  "resolution": 0.019999999552965164,
+  "free_cells": 5740,
+  "occupied_cells": 269,
+  "rotation_rad": 12.599999997127211,
+  "self_filter_profile": "/workspace/evidence/revision_map02/self_filter.yaml",
+  "learned_bins": 37,
+  "calibration_samples": 40
+}

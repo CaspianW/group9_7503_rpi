@@ -1,0 +1,33 @@
+test_braking_sweep_rejects_wall (test_core.ControlTests.test_braking_sweep_rejects_wall) ... ok
+test_command_clock_gap_is_fatal (test_core.ControlTests.test_command_clock_gap_is_fatal) ... ok
+test_initial_commands_are_acceleration_limited (test_core.ControlTests.test_initial_commands_are_acceleration_limited) ... ok
+test_nonfinite_or_angular_overspeed_is_rejected (test_core.ControlTests.test_nonfinite_or_angular_overspeed_is_rejected) ... ok
+test_overspeed_message_contains_actual_measurement (test_core.ControlTests.test_overspeed_message_contains_actual_measurement) ... ok
+test_exact_and_prefix_codes_are_not_interchangeable (test_core.FeedbackTests.test_exact_and_prefix_codes_are_not_interchangeable) ... ok
+test_lift_requires_new_sequence_same_session_and_settled (test_core.FeedbackTests.test_lift_requires_new_sequence_same_session_and_settled) ... ok
+test_half_turn_body_twist_is_arc_not_straight (test_core.GeometryTests.test_half_turn_body_twist_is_arc_not_straight) ... ok
+test_rigid_inverse (test_core.GeometryTests.test_rigid_inverse) ... ok
+test_rotated_box_overlap_and_separation (test_core.GeometryTests.test_rotated_box_overlap_and_separation) ... ok
+test_all_29_routes_have_continuous_swept_clearance (test_core.PlanningTests.test_all_29_routes_have_continuous_swept_clearance) ... ok
+test_astar_routes_around_an_added_obstacle (test_core.PlanningTests.test_astar_routes_around_an_added_obstacle) ... ok
+test_landed_rack_is_an_obstacle_and_not_deleted (test_core.PlanningTests.test_landed_rack_is_an_obstacle_and_not_deleted) ... ok
+test_loaded_turn_is_swept_checked (test_core.PlanningTests.test_loaded_turn_is_swept_checked) ... ok
+test_map_boundary_and_unknown_are_not_free (test_core.PlanningTests.test_map_boundary_and_unknown_are_not_free) ... ok
+test_occupied_goal_is_rejected (test_core.PlanningTests.test_occupied_goal_is_rejected) ... ok
+test_old_route_polylines_are_not_used (test_core.PlanningTests.test_old_route_polylines_are_not_used) ... ok
+test_failed_lift_retains_conservative_loaded_state (test_core.SimulationTests.test_failed_lift_retains_conservative_loaded_state) ... ok
+test_failed_lowering_does_not_mark_delivery_or_clear_load (test_core.SimulationTests.test_failed_lowering_does_not_mark_delivery_or_clear_load) ... ok
+test_lost_rack_laser_fit_cannot_authorize_lifting (test_core.SimulationTests.test_lost_rack_laser_fit_cannot_authorize_lifting) ... ok
+test_manual_takeover_while_carrying_retains_load (test_core.SimulationTests.test_manual_takeover_while_carrying_retains_load) ... ok
+test_missing_qr_never_authorizes_a_lift (test_core.SimulationTests.test_missing_qr_never_authorizes_a_lift) ... ok
+test_start_offset_is_measured_then_corrected (test_core.SimulationTests.test_start_offset_is_measured_then_corrected) ... ok
+test_whole_mission_nominal (test_core.SimulationTests.test_whole_mission_nominal) ... ok
+test_whole_mission_with_higher_translation_gain (test_core.SimulationTests.test_whole_mission_with_higher_translation_gain) ... ok
+test_whole_mission_with_lower_translation_gain (test_core.SimulationTests.test_whole_mission_with_lower_translation_gain) ... ok
+test_without_end_qr_task_cannot_succeed (test_core.SimulationTests.test_without_end_qr_task_cannot_succeed) ... ok
+test_wrong_qr_never_authorizes_a_lift (test_core.SimulationTests.test_wrong_qr_never_authorizes_a_lift) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 15.833s
+
+OK

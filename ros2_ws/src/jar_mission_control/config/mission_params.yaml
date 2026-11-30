@@ -1,0 +1,81 @@
+mission_control:
+  ros__parameters:
+    use_sim_time: false
+    sim_mode: false
+    qr_search_timeout_s: 1.0
+    start_pose:
+    - 0.26
+    - 1.06
+    - 0.7853981633974483
+    end_pose:
+    - 2.4
+    - 0.55
+    - 0.0
+    rack_names:
+    - A
+    - B
+    - C
+    - D
+    rack_qr_prefixes:
+    - RACKA_
+    - RACKB_
+    - RACKC_
+    - RACKD_
+    rack_x:
+    - 1.08
+    - 1.68
+    - 1.88
+    - 1.18
+    rack_y:
+    - 1.62
+    - 0.31
+    - 1.47
+    - 0.61
+    rack_yaw:
+    - 0.0
+    - 3.141592653589793
+    - 0.0
+    # D: enter from the opposite QR side; the START stand blocks the first side.
+    - 3.141592653589793
+    rack_codes:
+    - ''
+    - ''
+    - ''
+    - ''
+    drop_x:
+    - 2.7864955978824324
+    - 2.72
+    - 2.37
+    - 2.37
+    drop_y:
+    - 0.5714401626405281
+    - 1.45
+    - 1.45
+    - 0.55
+    drop_yaw:
+    - -3.139453006216251
+    - 3.141592653589793
+    - 3.141592653589793
+    - 3.141592653589793
+    end_view_pose:
+    - 2.5
+    - 1.0
+    - 0.0
+    game_duration_s: 180.0
+    dock_distance: 0.46
+    exit_distance: 0.34
+    # Verified physical lift direction: 5 raises, 180 lowers.
+    lifter_down_angle: 160
+    lifter_contact_angle: 57
+    lifter_up_angle: 20
+    lift_timeout_s: 8.0
+    require_lift_feedback: true
+    require_verified_lift: false
+    end_wall_normal_yaw: 0.0
+    use_drop_wall_localization: false
+    direct_drop_navigation: true
+    schedule_turn_cost_m_per_rad: 0.35
+    drop_max_xy_sigma_m: 0.03
+    drop_max_yaw_sigma_rad: 0.08
+    drop_max_amcl_age_s: 1.0
+    drop_wall_offset: 3.02

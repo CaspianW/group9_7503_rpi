@@ -1,0 +1,114 @@
+{
+  "success": true,
+  "terminal": "DONE",
+  "elapsed_s": 127.60000000000001,
+  "delivered": [
+    "rack_a",
+    "rack_c",
+    "rack_d",
+    "rack_b"
+  ],
+  "wall_contacts": [],
+  "floor_touches": [],
+  "confirmed_qr": [
+    "END",
+    "RACKA_4X6M",
+    "RACKB_AM9L",
+    "RACKC_K8Y3",
+    "RACKD_R983"
+  ],
+  "racks": {
+    "rack_a": {
+      "x": 2.712590776831257,
+      "y": 0.5485782131057225,
+      "z": -3.666760610686968e-07,
+      "delivered": true,
+      "attached": false,
+      "min_transport_clearance": 0.017573861467980754
+    },
+    "rack_c": {
+      "x": 2.3674792142450647,
+      "y": 1.4482074810369752,
+      "z": -7.432874270496021e-07,
+      "delivered": true,
+      "attached": false,
+      "min_transport_clearance": 0.017247799186177453
+    },
+    "rack_d": {
+      "x": 2.72062628875872,
+      "y": 1.4453391865722178,
+      "z": -9.348939095276722e-08,
+      "delivered": true,
+      "attached": false,
+      "min_transport_clearance": 0.017212476295061934
+    },
+    "rack_b": {
+      "x": 2.3629747252840536,
+      "y": 0.5463778505222284,
+      "z": -3.403680462823437e-07,
+      "delivered": true,
+      "attached": false,
+      "min_transport_clearance": 0.017200949485025527
+    }
+  },
+  "support_geometry": {
+    "rack_a": {
+      "samples": 348,
+      "max_abs_x_m": 0.019254665752806058,
+      "max_abs_y_m": 0.006070618340552367,
+      "max_tilt_rad": 5.343681894851124e-07,
+      "min_static_support_margin_m": 0.042829381659447635,
+      "min_acceleration_support_margin_m": 0.042243312276474945,
+      "max_acceleration_mps2": 0.39633817167963326
+    },
+    "rack_d": {
+      "samples": 321,
+      "max_abs_x_m": 0.018128426990591348,
+      "max_abs_y_m": 0.0030490064626194787,
+      "max_tilt_rad": 6.302680367993399e-07,
+      "min_static_support_margin_m": 0.04585099353738052,
+      "min_acceleration_support_margin_m": 0.04463247457224961,
+      "max_acceleration_mps2": 0.33749891350244066
+    },
+    "rack_c": {
+      "samples": 220,
+      "max_abs_x_m": 0.016613009213623346,
+      "max_abs_y_m": 0.001688039768632727,
+      "max_tilt_rad": 4.037087316556024e-07,
+      "min_static_support_margin_m": 0.04721196023136727,
+      "min_acceleration_support_margin_m": 0.046154547019435097,
+      "max_acceleration_mps2": 0.38536003158483756
+    },
+    "rack_b": {
+      "samples": 193,
+      "max_abs_x_m": 0.018722294925230955,
+      "max_abs_y_m": 0.003954783001407497,
+      "max_tilt_rad": 5.945544643181651e-07,
+      "min_static_support_margin_m": 0.0449452169985925,
+      "min_acceleration_support_margin_m": 0.04421612011232271,
+      "max_acceleration_mps2": 0.4326077790813209
+    }
+  },
+  "support_failures": [],
+  "support_check_scope": "Uniform simulated rack COM projection inside STEP bearing envelope; fixed attachment does not validate friction, payload distribution or real tipping dynamics",
+  "end_scan_count": 1,
+  "end_before_delivery": false,
+  "self_filter": {
+    "loaded": true,
+    "error": "",
+    "path": "/workspace/evidence/cad_mapping05/game.self_filter.yaml",
+    "sha256": "7f28d93e9b2c0462fb73afef120b336faee24320dfad4bef4b72cfe0a4955ae2",
+    "masked_bins": 11,
+    "masked_returns": 14069
+  },
+  "static_map": {
+    "width": 172,
+    "height": 121,
+    "resolution": 0.019999999552965164,
+    "origin": [
+      -0.2,
+      -0.2
+    ],
+    "cells_sha256": "a0b151684f1627da43af50f3b22d64cbe47a515a9783fc2c2fe487951c282711"
+  }
+}

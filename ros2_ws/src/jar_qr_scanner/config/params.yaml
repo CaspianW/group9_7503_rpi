@@ -1,0 +1,11 @@
+qr_scanner:
+  ros__parameters:
+    camera_topic: /camera/image_raw
+    save_dir: ~/qr_captures
+    log_file: ~/qr_captures/qr_log.txt
+    stable_frames: 1
+    publish_debug_image: false
+    require_camera_info: true
+    camera_info_topic: /camera/camera_info
+    tag_size_m: 0.05
+    camera_pitch_up: 0.12

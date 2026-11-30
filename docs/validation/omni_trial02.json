@@ -1,0 +1,508 @@
+{
+  "controller_mode": "omni",
+  "mode": "native",
+  "success": true,
+  "wall_seconds": 669.6229478567839,
+  "physical": {
+    "success": true,
+    "terminal": "DONE",
+    "elapsed_s": 125.80000000000001,
+    "delivered": [
+      "rack_a",
+      "rack_b",
+      "rack_c",
+      "rack_d"
+    ],
+    "wall_contacts": [],
+    "floor_touches": [],
+    "confirmed_qr": [
+      "END",
+      "RACKA_4X6M",
+      "RACKB_AM9L",
+      "RACKC_K8Y3",
+      "RACKD_R983"
+    ],
+    "racks": {
+      "rack_a": {
+        "x": 2.7137601081515723,
+        "y": 0.5510886048026851,
+        "z": -7.193922277249232e-08,
+        "delivered": true,
+        "attached": false,
+        "min_transport_clearance": 0.02671454305322464
+      },
+      "rack_b": {
+        "x": 2.36423232218597,
+        "y": 0.5463431665172969,
+        "z": -8.444900428023609e-08,
+        "delivered": true,
+        "attached": false,
+        "min_transport_clearance": 0.02716114827505122
+      },
+      "rack_c": {
+        "x": 2.362961391919206,
+        "y": 1.4496691651460853,
+        "z": -7.821874503857994e-08,
+        "delivered": true,
+        "attached": false,
+        "min_transport_clearance": 0.027162275162665176
+      },
+      "rack_d": {
+        "x": 2.7199173374174066,
+        "y": 1.445367700616551,
+        "z": -7.17390780187006e-07,
+        "delivered": true,
+        "attached": false,
+        "min_transport_clearance": 0.027161330201389836
+      }
+    },
+    "end_scan_count": 1,
+    "end_before_delivery": false,
+    "self_filter": {
+      "loaded": true,
+      "error": "",
+      "path": "/workspace/evidence/cad_mapping05/game.self_filter.yaml",
+      "sha256": "7f28d93e9b2c0462fb73afef120b336faee24320dfad4bef4b72cfe0a4955ae2",
+      "masked_bins": 11,
+      "masked_returns": 13849
+    },
+    "static_map": {
+      "width": 172,
+      "height": 121,
+      "resolution": 0.019999999552965164,
+      "origin": [
+        -0.2,
+        -0.2
+      ],
+      "cells_sha256": "a0b151684f1627da43af50f3b22d64cbe47a515a9783fc2c2fe487951c282711"
+    }
+  },
+  "expected_map": {
+    "width": 172,
+    "height": 121,
+    "resolution": 0.019999999552965164,
+    "origin": [
+      -0.2,
+      -0.2
+    ],
+    "cells_sha256": "a0b151684f1627da43af50f3b22d64cbe47a515a9783fc2c2fe487951c282711",
+    "yaml_sha256": "82153639039b40ba991b6986acf5fa24f24ce5f57b48bd2cf731a9a3d0e7460f",
+    "image_sha256": "92093a28ade67e1170187edff9198762cf6452318468e38d310bc935806004a5"
+  },
+  "measured_map_reused": true,
+  "expected_profile_sha256": "7f28d93e9b2c0462fb73afef120b336faee24320dfad4bef4b72cfe0a4955ae2",
+  "recording": {
+    "mode": "native",
+    "complete": true,
+    "encoder_exit_code": 0,
+    "fps": 10,
+    "frames": 1278,
+    "duration_seconds": 127.8,
+    "first_ros_stamp": 0.1,
+    "last_ros_stamp": 127.8,
+    "source_frames": 1219,
+    "max_source_gap_seconds": 0.30000000000001137,
+    "events": [
+      {
+        "state": "START",
+        "time": 0.4,
+        "camera_stamp": 0.30000000000000004
+      },
+      {
+        "state": "WAIT_START",
+        "time": 0.5680000000000001
+      },
+      {
+        "state": "READY",
+        "time": 0.5680000000000001
+      },
+      {
+        "state": "PICKUP_PLAN",
+        "time": 0.5680000000000001,
+        "order": [
+          "A",
+          "D",
+          "C",
+          "B"
+        ]
+      },
+      {
+        "state": "NAVIGATE",
+        "time": 0.5680000000000001,
+        "target": "rack A",
+        "x": 0.6200000000000001,
+        "y": 1.62
+      },
+      {
+        "state": "CONFIRM_QR",
+        "time": 5.92,
+        "expected": "RACKA_4X6M"
+      },
+      {
+        "state": "QR_CONFIRMED",
+        "time": 6.300000000000001,
+        "code": "RACKA_4X6M"
+      },
+      {
+        "state": "DOCK",
+        "time": 6.300000000000001,
+        "rack": "A"
+      },
+      {
+        "state": "LIFT",
+        "time": 10.442,
+        "rack": "A"
+      },
+      {
+        "state": "DROP_LOCALIZATION",
+        "time": 11.904,
+        "ok": true,
+        "reason": "ready",
+        "xy_sigma_m": 0.008127038556965758,
+        "yaw_sigma_rad": 0.00353531351719659,
+        "age_s": 0.1039999999999992
+      },
+      {
+        "state": "DIRECT_DROP",
+        "time": 11.904,
+        "slot": 0
+      },
+      {
+        "state": "NAVIGATE",
+        "time": 11.904,
+        "target": "drop slot 0",
+        "x": 2.72,
+        "y": 0.55
+      },
+      {
+        "state": "DROP_LOCALIZATION",
+        "time": 25.16,
+        "ok": true,
+        "reason": "ready",
+        "xy_sigma_m": 0.008061562697720293,
+        "yaw_sigma_rad": 0.004869929261871812,
+        "age_s": 0.6600000000000001
+      },
+      {
+        "state": "RELEASE",
+        "time": 25.16,
+        "rack": "A"
+      },
+      {
+        "state": "DELIVERED",
+        "time": 28.66,
+        "rack": "A"
+      },
+      {
+        "state": "PICKUP_PLAN",
+        "time": 28.66,
+        "order": [
+          "D",
+          "C",
+          "B"
+        ]
+      },
+      {
+        "state": "NAVIGATE",
+        "time": 28.66,
+        "target": "rack D",
+        "x": 0.72,
+        "y": 0.61
+      },
+      {
+        "state": "CONFIRM_QR",
+        "time": 38.620000000000005,
+        "expected": "RACKD_R983"
+      },
+      {
+        "state": "QR_CONFIRMED",
+        "time": 39.0,
+        "code": "RACKD_R983"
+      },
+      {
+        "state": "ALIGN",
+        "time": 39.0,
+        "lateral": -0.03110160437641607,
+        "distance": 0.45082315608158874
+      },
+      {
+        "state": "CONFIRM_QR",
+        "time": 40.02,
+        "expected": "RACKD_R983"
+      },
+      {
+        "state": "QR_CONFIRMED",
+        "time": 40.400000000000006,
+        "code": "RACKD_R983"
+      },
+      {
+        "state": "DOCK",
+        "time": 40.400000000000006,
+        "rack": "D"
+      },
+      {
+        "state": "LIFT",
+        "time": 44.302,
+        "rack": "D"
+      },
+      {
+        "state": "DROP_LOCALIZATION",
+        "time": 45.804,
+        "ok": true,
+        "reason": "ready",
+        "xy_sigma_m": 0.007704136226012062,
+        "yaw_sigma_rad": 0.0056910224745627645,
+        "age_s": 0.1039999999999992
+      },
+      {
+        "state": "DIRECT_DROP",
+        "time": 45.804,
+        "slot": 1
+      },
+      {
+        "state": "NAVIGATE",
+        "time": 45.804,
+        "target": "drop slot 1",
+        "x": 2.72,
+        "y": 1.45
+      },
+      {
+        "state": "DROP_LOCALIZATION",
+        "time": 57.82,
+        "ok": true,
+        "reason": "ready",
+        "xy_sigma_m": 0.009135322857457608,
+        "yaw_sigma_rad": 0.007454102441302963,
+        "age_s": 0.7199999999999989
+      },
+      {
+        "state": "RELEASE",
+        "time": 57.82,
+        "rack": "D"
+      },
+      {
+        "state": "DELIVERED",
+        "time": 61.36000000000001,
+        "rack": "D"
+      },
+      {
+        "state": "PICKUP_PLAN",
+        "time": 61.36000000000001,
+        "order": [
+          "C",
+          "B"
+        ]
+      },
+      {
+        "state": "NAVIGATE",
+        "time": 61.36000000000001,
+        "target": "rack C",
+        "x": 1.42,
+        "y": 1.47
+      },
+      {
+        "state": "CONFIRM_QR",
+        "time": 72.64,
+        "expected": "RACKC_K8Y3"
+      },
+      {
+        "state": "QR_CONFIRMED",
+        "time": 73.0,
+        "code": "RACKC_K8Y3"
+      },
+      {
+        "state": "ALIGN",
+        "time": 73.0,
+        "lateral": 0.037064625236451265,
+        "distance": 0.4314544053996294
+      },
+      {
+        "state": "CONFIRM_QR",
+        "time": 74.18,
+        "expected": "RACKC_K8Y3"
+      },
+      {
+        "state": "QR_CONFIRMED",
+        "time": 74.5,
+        "code": "RACKC_K8Y3"
+      },
+      {
+        "state": "DOCK",
+        "time": 74.5,
+        "rack": "C"
+      },
+      {
+        "state": "LIFT",
+        "time": 78.42,
+        "rack": "C"
+      },
+      {
+        "state": "DROP_LOCALIZATION",
+        "time": 79.902,
+        "ok": true,
+        "reason": "ready",
+        "xy_sigma_m": 0.008459928802364331,
+        "yaw_sigma_rad": 0.005302817868950644,
+        "age_s": 0.10200000000000387
+      },
+      {
+        "state": "DIRECT_DROP",
+        "time": 79.902,
+        "slot": 2
+      },
+      {
+        "state": "NAVIGATE",
+        "time": 79.902,
+        "target": "drop slot 2",
+        "x": 2.37,
+        "y": 1.45
+      },
+      {
+        "state": "DROP_LOCALIZATION",
+        "time": 87.48400000000001,
+        "ok": true,
+        "reason": "ready",
+        "xy_sigma_m": 0.009652712532270688,
+        "yaw_sigma_rad": 0.005335579587625252,
+        "age_s": 0.48400000000000887
+      },
+      {
+        "state": "RELEASE",
+        "time": 87.48400000000001,
+        "rack": "C"
+      },
+      {
+        "state": "DELIVERED",
+        "time": 90.96000000000001,
+        "rack": "C"
+      },
+      {
+        "state": "PICKUP_PLAN",
+        "time": 90.96000000000001,
+        "order": [
+          "B"
+        ]
+      },
+      {
+        "state": "NAVIGATE",
+        "time": 90.96000000000001,
+        "target": "rack B",
+        "x": 1.22,
+        "y": 0.31
+      },
+      {
+        "state": "CONFIRM_QR",
+        "time": 99.82000000000001,
+        "expected": "RACKB_AM9L"
+      },
+      {
+        "state": "QR_CONFIRMED",
+        "time": 100.19800000000001,
+        "code": "RACKB_AM9L"
+      },
+      {
+        "state": "ALIGN",
+        "time": 100.19800000000001,
+        "lateral": -0.034291889326836245,
+        "distance": 0.44572486551138213
+      },
+      {
+        "state": "CONFIRM_QR",
+        "time": 101.28,
+        "expected": "RACKB_AM9L"
+      },
+      {
+        "state": "QR_CONFIRMED",
+        "time": 101.60000000000001,
+        "code": "RACKB_AM9L"
+      },
+      {
+        "state": "DOCK",
+        "time": 101.60000000000001,
+        "rack": "B"
+      },
+      {
+        "state": "LIFT",
+        "time": 105.5,
+        "rack": "B"
+      },
+      {
+        "state": "DROP_LOCALIZATION",
+        "time": 107.006,
+        "ok": true,
+        "reason": "ready",
+        "xy_sigma_m": 0.0060752524839217375,
+        "yaw_sigma_rad": 0.004444398223363639,
+        "age_s": 0.10599999999999454
+      },
+      {
+        "state": "DIRECT_DROP",
+        "time": 107.006,
+        "slot": 3
+      },
+      {
+        "state": "NAVIGATE",
+        "time": 107.006,
+        "target": "drop slot 3",
+        "x": 2.37,
+        "y": 0.55
+      },
+      {
+        "state": "DROP_LOCALIZATION",
+        "time": 115.2,
+        "ok": true,
+        "reason": "ready",
+        "xy_sigma_m": 0.009158516360357178,
+        "yaw_sigma_rad": 0.00668695615898486,
+        "age_s": 0.6000000000000085
+      },
+      {
+        "state": "RELEASE",
+        "time": 115.2,
+        "rack": "B"
+      },
+      {
+        "state": "DELIVERED",
+        "time": 118.76,
+        "rack": "B"
+      },
+      {
+        "state": "NAVIGATE",
+        "time": 118.76,
+        "target": "final END view",
+        "x": 2.5,
+        "y": 1.0
+      },
+      {
+        "state": "FINISH_SCAN",
+        "time": 125.78,
+        "delivered": [
+          "A",
+          "D",
+          "C",
+          "B"
+        ]
+      },
+      {
+        "state": "CONFIRM_QR",
+        "time": 125.78,
+        "expected": "END"
+      },
+      {
+        "state": "QR_CONFIRMED",
+        "time": 126.10000000000001,
+        "code": "END"
+      },
+      {
+        "state": "DONE",
+        "time": 126.10000000000001,
+        "delivered": [
+          "A",
+          "D",
+          "C",
+          "B"
+        ]
+      }
+    ]
+  }
+}

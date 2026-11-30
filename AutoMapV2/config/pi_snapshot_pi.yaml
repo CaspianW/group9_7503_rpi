@@ -1,0 +1,11 @@
+# Review physical site values before setting site_reviewed: true.
+site_reviewed: true
+serial_dev: /dev/serial/by-id/usb-Silicon_Labs_CP2102_USB_to_UART_Bridge_Controller_0001-if00-port0
+lidar_dev: /dev/serial/by-id/usb-1a86_USB_Single_Serial_5A6C035520-if00
+runs: /home/ubuntu/jar_runs
+odom_params: ''
+field: /home/ubuntu/.config/jackandros/field.yaml
+mapping: /home/ubuntu/.config/jackandros/auto_mapping.yaml
+mission: /home/ubuntu/.config/jackandros/mission.yaml
+camera: /home/ubuntu/.config/jackandros/camera.yaml
+qr: /home/ubuntu/.config/jackandros/qr.yaml

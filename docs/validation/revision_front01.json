@@ -1,0 +1,180 @@
+{
+  "mode": "front120",
+  "success": false,
+  "wall_seconds": 169.3250833749771,
+  "physical": {
+    "success": false,
+    "terminal": "FAILED",
+    "elapsed_s": 37.934000000000005,
+    "delivered": [
+      "rack_a"
+    ],
+    "wall_contacts": [],
+    "floor_touches": [],
+    "confirmed_qr": [
+      "RACKA_4X6M"
+    ],
+    "racks": {
+      "rack_b": {
+        "x": 1.6799994680586126,
+        "y": 0.30999887394840286,
+        "z": -8.206589268303438e-07,
+        "delivered": false,
+        "attached": false,
+        "min_transport_clearance": null
+      },
+      "rack_c": {
+        "x": 1.8800004934790406,
+        "y": 1.4699986971516805,
+        "z": -6.666419764678771e-07,
+        "delivered": false,
+        "attached": false,
+        "min_transport_clearance": null
+      },
+      "rack_a": {
+        "x": 2.6978044159572354,
+        "y": 0.5427967556740366,
+        "z": -9.987464142996186e-08,
+        "delivered": true,
+        "attached": false,
+        "min_transport_clearance": 0.028555725231123423
+      },
+      "rack_d": {
+        "x": 1.1799997332531476,
+        "y": 0.6099993159394208,
+        "z": -6.662229997993544e-07,
+        "delivered": false,
+        "attached": false,
+        "min_transport_clearance": null
+      }
+    },
+    "end_scan_count": 0,
+    "end_before_delivery": false,
+    "self_filter": {
+      "loaded": true,
+      "error": "",
+      "path": "/workspace/evidence/revision_map01/measured.self_filter.yaml",
+      "sha256": "6e6e035952ba9b8c7bc8f9f5b73e4b918aa25e52c43335f865d0f4198cd8fb19",
+      "masked_bins": 37,
+      "masked_returns": 14820
+    }
+  },
+  "recording": {
+    "mode": "front120",
+    "complete": false,
+    "encoder_exit_code": 0,
+    "fps": 10,
+    "frames": 404,
+    "duration_seconds": 40.4,
+    "first_ros_stamp": 0.004,
+    "last_ros_stamp": 40.4,
+    "source_frames": 384,
+    "max_source_gap_seconds": 0.4,
+    "events": [
+      {
+        "state": "WAIT_START",
+        "time": 0.5820000000000001
+      },
+      {
+        "state": "START",
+        "time": 0.6040000000000001,
+        "camera_stamp": 0.5
+      },
+      {
+        "state": "READY",
+        "time": 0.6040000000000001
+      },
+      {
+        "state": "NAVIGATE",
+        "time": 0.6040000000000001,
+        "target": "rack A",
+        "x": 0.6200000000000001,
+        "y": 1.62
+      },
+      {
+        "state": "CONFIRM_QR",
+        "time": 7.500000000000001,
+        "expected": "RACKA_4X6M"
+      },
+      {
+        "state": "QR_CONFIRMED",
+        "time": 7.898000000000001,
+        "code": "RACKA_4X6M"
+      },
+      {
+        "state": "ALIGN",
+        "time": 7.898000000000001,
+        "lateral": -0.015325004777287266,
+        "distance": 0.5015189482818707
+      },
+      {
+        "state": "CONFIRM_QR",
+        "time": 8.264000000000001,
+        "expected": "RACKA_4X6M"
+      },
+      {
+        "state": "QR_CONFIRMED",
+        "time": 8.600000000000001,
+        "code": "RACKA_4X6M"
+      },
+      {
+        "state": "DOCK",
+        "time": 8.600000000000001,
+        "rack": "A"
+      },
+      {
+        "state": "LIFT",
+        "time": 12.860000000000001,
+        "rack": "A"
+      },
+      {
+        "state": "NAVIGATE",
+        "time": 14.302000000000001,
+        "target": "unloading staging",
+        "x": 2.5,
+        "y": 1.0
+      },
+      {
+        "state": "WALL_FIX",
+        "time": 22.802000000000003,
+        "x": 2.4167601950699096,
+        "y": 1.0030528787634867,
+        "yaw": -0.027397021287484093
+      },
+      {
+        "state": "LOCAL_DROP",
+        "time": 23.808,
+        "x": 2.72,
+        "y": 0.55
+      },
+      {
+        "state": "RELEASE",
+        "time": 32.800000000000004,
+        "rack": "A"
+      },
+      {
+        "state": "DELIVERED",
+        "time": 37.39,
+        "rack": "A"
+      },
+      {
+        "state": "NAVIGATE",
+        "time": 37.39,
+        "target": "rack B",
+        "x": 1.22,
+        "y": 0.31
+      },
+      {
+        "state": "NAV_RETRY",
+        "time": 37.414,
+        "target": "rack B"
+      },
+      {
+        "state": "FAILED",
+        "time": 38.434000000000005,
+        "reason": "Nav2 failed rack B",
+        "carrying": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "pi_snapshot": "2026-11-30T02:53:04.957335+00:00",
+  "reference_repository": "https://github.com/vectorBH6/DASE7503_group_project",
+  "reference_commit": "19c1f31155535dc4ca54c615f43635226b41e4cc",
+  "files": {
+    "config/blue_route/field.yaml": "d37b0e7cad3e545fc4d3249dafe4b4f0e2e29e6f48391f4a6e70495f8d54e366",
+    "config/blue_route/field.pgm": "a55aeeecc599efa938de89a9133982473183aab730d9d6148b11be7298003297",
+    "config/blue_route/fixed_route.json": "53091efb51f7ee5054bceb92f98b4f45611d2e93c2fae7b3afbe5491dccf7340"
+  },
+  "perception_helpers": {
+    "start_fit.py": {
+      "source": "scripts/blue_start_check_fit.py",
+      "sha256": "de4a467854d29372396105493a5c8eb7b0d6d62b094beba7d80f82f1f8814e33"
+    },
+    "rack_fit.py": {
+      "source": "ros2_ws/src/jar_mission_control/jar_mission_control/rack_lidar.py",
+      "sha256": "8fd689cc301d3cc3c3002e488468c4a36ea555a4a241ca81b4a45f8d0c1a6cd4"
+    }
+  }
+}

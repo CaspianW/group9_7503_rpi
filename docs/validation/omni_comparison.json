@@ -1,0 +1,169 @@
+{
+  "definition": "Compare complete mission outcomes using identically sampled measured odometry.\n\nA rotation episode is a near-stationary turn: speed < 0.03 m/s,\n|yaw rate| >= 0.15 rad/s, accumulated turn >= 15 degrees, active >= 0.4 s.\nInterruptions <= 0.4 s are merged, so 5 Hz logging jitter is not a new turn.\nThe measured absolute yaw change also includes turns made while translating.\n",
+  "before": {
+    "directory": "/workspace/evidence/omni_forward01",
+    "controller": "forward",
+    "elapsed_s": 131.00000000000003,
+    "rotation_count": 13,
+    "rotation_time_s": 24.800000000000004,
+    "absolute_yaw_rad": 34.073069309195986,
+    "distance_m": 15.071174182607836,
+    "reverse_time_s": 2.7999999999999865,
+    "lateral_time_s": 3.000000000000007,
+    "rotation_episodes": [
+      {
+        "start": 0.8,
+        "last": 1.2000000000000002,
+        "active_s": 0.40000000000000013,
+        "angle_rad": 0.3087879999677515
+      },
+      {
+        "start": 6.2,
+        "last": 7.0,
+        "active_s": 0.7999999999999998,
+        "angle_rad": 0.3089389264610456
+      },
+      {
+        "start": 13.600000000000001,
+        "last": 14.600000000000001,
+        "active_s": 1.0,
+        "angle_rad": 0.615690561896566
+      },
+      {
+        "start": 22.6,
+        "last": 25.8,
+        "active_s": 3.1999999999999993,
+        "angle_rad": 2.507807308257104
+      },
+      {
+        "start": 39.800000000000004,
+        "last": 42.0,
+        "active_s": 2.1999999999999957,
+        "angle_rad": 1.585454202653645
+      },
+      {
+        "start": 57.2,
+        "last": 60.400000000000006,
+        "active_s": 3.200000000000003,
+        "angle_rad": 2.4682395382191005
+      },
+      {
+        "start": 65.60000000000001,
+        "last": 66.4,
+        "active_s": 0.7999999999999972,
+        "angle_rad": 0.44291007347781663
+      },
+      {
+        "start": 73.60000000000001,
+        "last": 75.80000000000001,
+        "active_s": 2.200000000000003,
+        "angle_rad": 1.5834496241672544
+      },
+      {
+        "start": 86.2,
+        "last": 89.80000000000001,
+        "active_s": 3.6000000000000085,
+        "angle_rad": 2.8596818677744626
+      },
+      {
+        "start": 95.2,
+        "last": 95.80000000000001,
+        "active_s": 0.6000000000000085,
+        "angle_rad": 0.38707359855951795
+      },
+      {
+        "start": 101.80000000000001,
+        "last": 104.0,
+        "active_s": 2.1999999999999886,
+        "angle_rad": 1.6609984062430683
+      },
+      {
+        "start": 115.4,
+        "last": 118.80000000000001,
+        "active_s": 3.4000000000000057,
+        "angle_rad": 2.622959079655132
+      },
+      {
+        "start": 123.80000000000001,
+        "last": 124.60000000000001,
+        "active_s": 0.7999999999999972,
+        "angle_rad": 0.42327564985994726
+      }
+    ],
+    "delivered": 4,
+    "wall_contacts": [],
+    "floor_touches": [],
+    "end_scan_count": 1,
+    "map_cells_sha256": "a0b151684f1627da43af50f3b22d64cbe47a515a9783fc2c2fe487951c282711",
+    "profile_sha256": "7f28d93e9b2c0462fb73afef120b336faee24320dfad4bef4b72cfe0a4955ae2"
+  },
+  "after": {
+    "directory": "/workspace/evidence/omni_trial02",
+    "controller": "omni",
+    "elapsed_s": 125.80000000000001,
+    "rotation_count": 8,
+    "rotation_time_s": 17.600000000000005,
+    "absolute_yaw_rad": 26.283310823835905,
+    "distance_m": 14.937283747110259,
+    "reverse_time_s": 6.000000000000011,
+    "lateral_time_s": 56.40000000000002,
+    "rotation_episodes": [
+      {
+        "start": 20.8,
+        "last": 23.6,
+        "active_s": 2.8000000000000007,
+        "angle_rad": 2.111831924965448
+      },
+      {
+        "start": 37.0,
+        "last": 38.2,
+        "active_s": 1.2000000000000028,
+        "angle_rad": 0.6456964890874355
+      },
+      {
+        "start": 53.800000000000004,
+        "last": 56.2,
+        "active_s": 2.3999999999999986,
+        "angle_rad": 1.7758255489896082
+      },
+      {
+        "start": 70.2,
+        "last": 72.2,
+        "active_s": 2.0,
+        "angle_rad": 1.4066213286965095
+      },
+      {
+        "start": 83.0,
+        "last": 86.0,
+        "active_s": 3.0,
+        "angle_rad": 2.2831384727809034
+      },
+      {
+        "start": 97.2,
+        "last": 99.4,
+        "active_s": 2.200000000000003,
+        "angle_rad": 1.572152325925833
+      },
+      {
+        "start": 110.60000000000001,
+        "last": 113.60000000000001,
+        "active_s": 3.0,
+        "angle_rad": 2.3015329661115835
+      },
+      {
+        "start": 124.2,
+        "last": 125.2,
+        "active_s": 1.0,
+        "angle_rad": 0.6533866170803773
+      }
+    ],
+    "delivered": 4,
+    "wall_contacts": [],
+    "floor_touches": [],
+    "end_scan_count": 1,
+    "map_cells_sha256": "a0b151684f1627da43af50f3b22d64cbe47a515a9783fc2c2fe487951c282711",
+    "profile_sha256": "7f28d93e9b2c0462fb73afef120b336faee24320dfad4bef4b72cfe0a4955ae2"
+  },
+  "elapsed_reduction_percent": 3.9694656488549738,
+  "rotation_count_reduction": 5
+}

@@ -1,0 +1,16 @@
+{
+  "success": false,
+  "reason": "Nav2/localization did not become ready",
+  "delivered": [],
+  "elapsed_s": null,
+  "carrying": false,
+  "lidar_mode": "full",
+  "events": [
+    {
+      "state": "FAILED",
+      "time": 0.2,
+      "reason": "Nav2/localization did not become ready",
+      "carrying": false
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+camera:
+  ros__parameters:
+    width: 1280
+    height: 720
+    frame_id: camera_optical_frame
+    use_node_time: true
+    AfMode: 2
+    FrameDurationLimits: [100000, 100000]
+    # Set the measured calibration URL, or use CameraInfoManager's default file:
+    # camera_info_url: file:///home/ubuntu/calibration/imx708.yaml

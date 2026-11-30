@@ -1,0 +1,407 @@
+{
+  "report": {
+    "success": true,
+    "mode": "sim",
+    "source": "measured SLAM, aligned to prior field axes",
+    "mapping_pose_source": "scan_matching",
+    "coverage": {
+      "known_fraction": 1.0,
+      "free_fraction": 1.0,
+      "sampled_cells": 2039
+    },
+    "prior_to_map": [
+      -0.9385081026308209,
+      -0.5732698463023326,
+      -0.7819081633974401
+    ],
+    "start_pose_map": [
+      -0.007107073920805673,
+      -0.0043303734953163975,
+      0.0034900000000082088
+    ],
+    "final_pose_prior": [
+      0.2827235461686325,
+      1.0632432060808554,
+      0.8070820150353822
+    ],
+    "profile_sha256": "7f28d93e9b2c0462fb73afef120b336faee24320dfad4bef4b72cfe0a4955ae2",
+    "events": [
+      {
+        "event": "CALIBRATE",
+        "elapsed": 9.262078151106834,
+        "prior_to_map": [
+          -0.9333809511662429,
+          -0.565685424949238,
+          -0.7853981633974484
+        ]
+      },
+      {
+        "event": "SURVEY",
+        "elapsed": 255.7256434634328,
+        "waypoints": 12,
+        "profile_sha256": "7f28d93e9b2c0462fb73afef120b336faee24320dfad4bef4b72cfe0a4955ae2"
+      },
+      {
+        "event": "WAYPOINT",
+        "elapsed": 401.0326541736722,
+        "index": 0,
+        "pose": [
+          0.3433016747678124,
+          0.35922590334423016,
+          -1.85329742805167
+        ]
+      },
+      {
+        "event": "WAYPOINT",
+        "elapsed": 460.1484393104911,
+        "index": 1,
+        "pose": [
+          1.089747717481446,
+          0.3382006476476417,
+          -0.03078924479554057
+        ]
+      },
+      {
+        "event": "WAYPOINT",
+        "elapsed": 497.24076522886753,
+        "index": 2,
+        "pose": [
+          1.86493761714461,
+          0.33753087766318846,
+          -0.001369221789905728
+        ]
+      },
+      {
+        "event": "WAYPOINT",
+        "elapsed": 536.244088575244,
+        "index": 3,
+        "pose": [
+          2.6401083413827964,
+          0.33750135830434713,
+          -6.069194725988325e-05
+        ]
+      },
+      {
+        "event": "WAYPOINT",
+        "elapsed": 584.9630928561091,
+        "index": 4,
+        "pose": [
+          2.6616446563453415,
+          0.9645735682896788,
+          1.53348943728099
+        ]
+      },
+      {
+        "event": "WAYPOINT",
+        "elapsed": 637.1838099509478,
+        "index": 5,
+        "pose": [
+          1.9106603655292704,
+          0.9867597542325562,
+          3.109637116483272
+        ]
+      },
+      {
+        "event": "WAYPOINT",
+        "elapsed": 671.7727956175804,
+        "index": 6,
+        "pose": [
+          1.1351873201356917,
+          0.9874680347530416,
+          3.140182903476271
+        ]
+      },
+      {
+        "event": "WAYPOINT",
+        "elapsed": 707.4101287052035,
+        "index": 7,
+        "pose": [
+          0.3608892540419996,
+          0.9874985651167252,
+          3.1415312700029876
+        ]
+      },
+      {
+        "event": "WAYPOINT",
+        "elapsed": 756.8532759025693,
+        "index": 8,
+        "pose": [
+          0.335078481558896,
+          1.6148334977642012,
+          1.4688386396218311
+        ]
+      },
+      {
+        "event": "WAYPOINT",
+        "elapsed": 805.6562228575349,
+        "index": 9,
+        "pose": [
+          1.0894439543662429,
+          1.6370362653574106,
+          0.020123739319634848
+        ]
+      },
+      {
+        "event": "WAYPOINT",
+        "elapsed": 839.5264184474945,
+        "index": 10,
+        "pose": [
+          1.8638892186100189,
+          1.6374788910235998,
+          0.0008945222311408375
+        ]
+      },
+      {
+        "event": "WAYPOINT",
+        "elapsed": 961.047596141696,
+        "index": 11,
+        "pose": [
+          2.6398590215212936,
+          1.6374990857567795,
+          -0.021986736827406594
+        ]
+      },
+      {
+        "event": "RETURN_START",
+        "elapsed": 968.0818979665637
+      },
+      {
+        "event": "SURVEY_COMPLETE",
+        "elapsed": 1169.3288475349545,
+        "coverage": {
+          "known_fraction": 1.0,
+          "free_fraction": 1.0,
+          "sampled_cells": 2039
+        }
+      }
+    ],
+    "saved_map_coverage": {
+      "known_fraction": 1.0,
+      "free_fraction": 1.0,
+      "sampled_cells": 2039
+    },
+    "files": {
+      "game.yaml": "82153639039b40ba991b6986acf5fa24f24ce5f57b48bd2cf731a9a3d0e7460f",
+      "game.pgm": "92093a28ade67e1170187edff9198762cf6452318468e38d310bc935806004a5",
+      "game.self_filter.yaml": "7f28d93e9b2c0462fb73afef120b336faee24320dfad4bef4b72cfe0a4955ae2",
+      "frames.yaml": "2c26a507aaeebffd81438df272a5bf9661ebfe880a3e0f587ed56f5bdba89725"
+    },
+    "recording": {
+      "mode": "native",
+      "complete": true,
+      "encoder_exit_code": 255,
+      "fps": 10,
+      "frames": 2945,
+      "duration_seconds": 294.5,
+      "first_ros_stamp": 0.1,
+      "last_ros_stamp": 294.5,
+      "source_frames": 2922,
+      "max_source_gap_seconds": 0.30000000000001137,
+      "events": [
+        {
+          "state": "START",
+          "time": 1.4280000000000002,
+          "stage": "mapping",
+          "prior_to_map": [
+            -0.9333809511662429,
+            -0.565685424949238,
+            -0.7853981633974484
+          ]
+        },
+        {
+          "state": "SURVEY",
+          "time": 59.50000000000001,
+          "stage": "mapping",
+          "waypoints": 12,
+          "profile_sha256": "7f28d93e9b2c0462fb73afef120b336faee24320dfad4bef4b72cfe0a4955ae2"
+        },
+        {
+          "state": "WAYPOINT",
+          "time": 95.474,
+          "stage": "mapping",
+          "index": 0,
+          "pose": [
+            0.3433016747678124,
+            0.35922590334423016,
+            -1.85329742805167
+          ]
+        },
+        {
+          "state": "WAYPOINT",
+          "time": 110.5,
+          "stage": "mapping",
+          "index": 1,
+          "pose": [
+            1.089747717481446,
+            0.3382006476476417,
+            -0.03078924479554057
+          ]
+        },
+        {
+          "state": "WAYPOINT",
+          "time": 119.99000000000001,
+          "stage": "mapping",
+          "index": 2,
+          "pose": [
+            1.86493761714461,
+            0.33753087766318846,
+            -0.001369221789905728
+          ]
+        },
+        {
+          "state": "WAYPOINT",
+          "time": 129.46,
+          "stage": "mapping",
+          "index": 3,
+          "pose": [
+            2.6401083413827964,
+            0.33750135830434713,
+            -6.069194725988325e-05
+          ]
+        },
+        {
+          "state": "WAYPOINT",
+          "time": 142.4,
+          "stage": "mapping",
+          "index": 4,
+          "pose": [
+            2.6616446563453415,
+            0.9645735682896788,
+            1.53348943728099
+          ]
+        },
+        {
+          "state": "WAYPOINT",
+          "time": 156.636,
+          "stage": "mapping",
+          "index": 5,
+          "pose": [
+            1.9106603655292704,
+            0.9867597542325562,
+            3.109637116483272
+          ]
+        },
+        {
+          "state": "WAYPOINT",
+          "time": 166.19400000000002,
+          "stage": "mapping",
+          "index": 6,
+          "pose": [
+            1.1351873201356917,
+            0.9874680347530416,
+            3.140182903476271
+          ]
+        },
+        {
+          "state": "WAYPOINT",
+          "time": 175.65400000000002,
+          "stage": "mapping",
+          "index": 7,
+          "pose": [
+            0.3608892540419996,
+            0.9874985651167252,
+            3.1415312700029876
+          ]
+        },
+        {
+          "state": "WAYPOINT",
+          "time": 188.5,
+          "stage": "mapping",
+          "index": 8,
+          "pose": [
+            0.335078481558896,
+            1.6148334977642012,
+            1.4688386396218311
+          ]
+        },
+        {
+          "state": "WAYPOINT",
+          "time": 202.10000000000002,
+          "stage": "mapping",
+          "index": 9,
+          "pose": [
+            1.0894439543662429,
+            1.6370362653574106,
+            0.020123739319634848
+          ]
+        },
+        {
+          "state": "WAYPOINT",
+          "time": 211.596,
+          "stage": "mapping",
+          "index": 10,
+          "pose": [
+            1.8638892186100189,
+            1.6374788910235998,
+            0.0008945222311408375
+          ]
+        },
+        {
+          "state": "WAYPOINT",
+          "time": 243.794,
+          "stage": "mapping",
+          "index": 11,
+          "pose": [
+            2.6398590215212936,
+            1.6374990857567795,
+            -0.021986736827406594
+          ]
+        },
+        {
+          "state": "RETURN_START",
+          "time": 245.8,
+          "stage": "mapping"
+        },
+        {
+          "state": "DONE",
+          "time": 294.38,
+          "stage": "mapping",
+          "coverage": {
+            "known_fraction": 1.0,
+            "free_fraction": 1.0,
+            "sampled_cells": 2039
+          }
+        }
+      ],
+      "original_complete": false,
+      "recovery": "Process-group SIGINT exit 255; every original frame decoded and START/DONE coverage verified",
+      "verification": {
+        "success": true,
+        "decoded_frames": 2945,
+        "duration_s": 294.5,
+        "decoder_exit_code": 0,
+        "sha256": "b89094006d2c39954abd91a81479d68f1c012b225419f3fbeca74aa243370c3f",
+        "first_ros_stamp": 0.1,
+        "last_ros_stamp": 294.5,
+        "start_event": 1.4280000000000002,
+        "done_event": 294.38,
+        "original_encoder_exit_code": 255
+      }
+    },
+    "recording_recovery": "Process-group SIGINT exit 255; every original frame decoded and START/DONE coverage verified"
+  },
+  "video_check": {
+    "success": true,
+    "decoded_frames": 2945,
+    "fps": 10,
+    "width": 1280,
+    "height": 720,
+    "duration_s": 294.5,
+    "sha256": "b89094006d2c39954abd91a81479d68f1c012b225419f3fbeca74aa243370c3f"
+  },
+  "release_source_sha256_lf": {
+    "ros2_ws/src/jar_gazebo/models/jar_robot/model.sdf": "ec03f3c1580dd6416270ae94f966e7fea642972fb90dacccfd852df71c2924f8",
+    "ros2_ws/src/jar_gazebo/jar_gazebo/sim_rack_manager.py": "91651f5ea2f96e1cc6521e4e530436b643580312250e41b14f94768dc0074963",
+    "ros2_ws/src/jar_navigation/jar_navigation/auto_mapper.py": "1ad6009ba9c7fcf5038fce60dc7979185feb24fc8024489fbae5381bde52dd8b",
+    "ros2_ws/src/jar_navigation/jar_navigation/mapping_plan.py": "a9ca3d5061e0227d052715b09235884bd71173a5db35234ee9b4065f7aa37239",
+    "ros2_ws/src/jar_navigation/config/auto_mapping.yaml": "8535a9f9856166ee47c1df188ac86dfea70dacd1cf7bf7688382eb2483728136",
+    "ros2_ws/src/jar_gazebo/config/mission_params_sim.yaml": "816421fc52510336a7fe7ade68ae8bb2e4b004dcf36b0f3e5406d203163bfc2c",
+    "ros2_ws/src/jar_mission_control/jar_mission_control/mission_node.py": "ad9496e5af47a7723896e7f2e612ba169b5f131dbccb5c80535bbbcc5add8123",
+    "scripts/auto_map.py": "37aceb810c5de4bde8842f0c7a14232f559c43d6ce14f23a3e5c5ba6bb208a18",
+    "scripts/validate_sim.py": "4d935f0a44c698f654bc320a7570309cc3239a95b85025d395f831e7b6093a42",
+    "scripts/record_sim.py": "e71426fdd19a0f9acfb35bcc7a22e7e29934e94ec1f4c52d63597a3d529539c6"
+  },
+  "video_local": "E:\\New Life\\HKU\\7503\\Materials-20260922\\validation\\cad_mapping05\\mapping.mp4",
+  "video_server": "/workspace/evidence/cad_mapping05/mapping.mp4",
+  "note": "Physical runs use actual sensor frames and measured map. Ground truth is evaluation-only. Release adds graceful encoder shutdown and clarifies saved-map metadata after the mapping run."
+}

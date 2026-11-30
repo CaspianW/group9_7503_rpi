@@ -1,0 +1,44 @@
+{
+  "lowered": {
+    "area_m2": 0.009794096128028793,
+    "area_centroid_m": [
+      0.04284837306944958,
+      0.00010578996032836925,
+      0.1424512028005789
+    ],
+    "bounds_m": [
+      [
+        -0.03223826736211777,
+        -0.04999667778611183,
+        0.14218378067016602
+      ],
+      [
+        0.11776081472635269,
+        0.050003327429294586,
+        0.14273382723331451
+      ]
+    ]
+  },
+  "raised": {
+    "area_m2": 0.009794096293355911,
+    "area_centroid_m": [
+      0.043624333820320264,
+      0.00010578995404493793,
+      0.2425921116111916
+    ],
+    "bounds_m": [
+      [
+        -0.031457215547561646,
+        -0.04999667778611183,
+        0.24167963862419128
+      ],
+      [
+        0.11853184551000595,
+        0.050003327429294586,
+        0.2435212880373001
+      ]
+    ]
+  },
+  "method": "Solid 042, upward triangle normals within acos(.99) of +Z; largest area band separated by >2 mm vertical gaps; raised tabs excluded",
+  "simulation": "Approved kinematic surrogate translates the platform vertically; <=1 mm horizontal CAD-state discrepancy is reserved in support margin"
+}

@@ -1,0 +1,73 @@
+{
+  "core": "esp32:esp32@3.3.12",
+  "fqbn": "esp32:esp32:esp32s3:CDCOnBoot=default,FlashSize=4M",
+  "lift_up": 20,
+  "lift_down": 160,
+  "flashed": true,
+  "files": {
+    "0x0": {
+      "name": "yahboom_robot_arduino.ino.bootloader.bin",
+      "size": 19968,
+      "sha256": "66cf6c060fc857c8ea6d6812aab8e9b27448431846426218b6fb81526b31e564"
+    },
+    "0x8000": {
+      "name": "yahboom_robot_arduino.ino.partitions.bin",
+      "size": 3072,
+      "sha256": "148b959cbff1c38aa8e1d5c0ba9d612c54997b945e56a63f41223eef650653a1"
+    },
+    "0xe000": {
+      "name": "boot_app0.bin",
+      "size": 8192,
+      "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0"
+    },
+    "0x10000": {
+      "name": "yahboom_robot_arduino.ino.bin",
+      "size": 341152,
+      "sha256": "30a469a0b8d73928a652e16dc202d79000971a83e8826630810c64066097351b"
+    }
+  },
+  "source_sha256": {
+    "calibration_store.cpp": "f136d81bc8990d41ded9b532c63e4d0ead9330bf625467c122ce07a0f51c03d5",
+    "calibration_store.h": "bbc4c0fe7f6946817a306273c7524bd722e7aaf1421069a468d74d76dbadaced",
+    "chassis_controller.cpp": "6532bf2558fab6823333693b0f2e2a6459f57a936205b2acd8af8810455fd694",
+    "chassis_controller.h": "1c6851b31af509d4bfb7f498caa70fe8882fc2d99046fed93116ebeb9dc5bb1c",
+    "command_interface.cpp": "d5a69e0bdd94abdebcad416481e1983dd12845720082a7f2287f1f336616175f",
+    "command_interface.h": "fef0565f17a72ff813153b74018555ca56a663679f1ccef4a97e5436cc5a1eec",
+    "config.h": "da6797f466634fc5d37c4ed0c61688abfdbc932fe15338be2c979dbfbb786de1",
+    "lifter_controller.cpp": "a5eb34f4df6db4915ea028db0465377ede9f380e7259fba1cbf04a2336b174bb",
+    "lifter_controller.h": "51de3928971238cb473bf8c012d54c4c13a209f7e85be90c2a27b4b5b598b965",
+    "motor_controller.cpp": "173550270c566f128f665cb4b9d0f9f6337f17b5ad3ef2ae8d8880ffc290ff56",
+    "motor_controller.h": "1f3e910da956ea81c4f752ca3f10389199b197b4c309c8e1cb2dac79f64bb1f8",
+    "pwm_compat.cpp": "46adc3317da49be8ecf76cdbfa88631bec2cd674ad85aee410071cf993783a4b",
+    "pwm_compat.h": "a9d43db0c2c0d8aa2065b2cc887d34da2af2553b00fc20f2235a0f839575dd3f",
+    "yahboom_robot_arduino.ino": "65d57edc52749036b9df3abd30c03e9eb59d3556c78f316dc5a2fa4864c40cd0"
+  },
+  "drive_limits": {
+    "pwm_max": 1023,
+    "pwm_percent": 100,
+    "software_velocity_clamp": false,
+    "closed_loop": true,
+    "accel_xy_mps2": 0.6,
+    "accel_wz_rps2": 1.5
+  },
+  "navigation_targets": {
+    "vx_mps": 1.2,
+    "vy_mps": 1.2,
+    "path_wz_rps": 0.7,
+    "loaded_turn_wz_rps": 0.7,
+    "empty_turn_wz_rps": 1.6
+  },
+  "flashed_device": "74:4d:bd:3f:4b:c8",
+  "flashed_date": "2026-11-30",
+  "physical_ports_fl_rl_fr_rr": [
+    2,
+    4,
+    1,
+    3
+  ],
+  "chassis": {
+    "layout": "x",
+    "wheelbase_m": 0.174,
+    "track_m": 0.151
+  }
+}

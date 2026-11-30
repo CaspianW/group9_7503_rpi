@@ -1,0 +1,3003 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf xmlns:gz="http://gazebosim.org/schema" version="1.8">
+  <model name="jar_robot">
+    <pose>0 0 0 0 0 0</pose>
+    <link name="base_link">
+      <inertial>
+        <mass>3.0</mass>
+        <inertia>
+          <ixx>0.025</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.025</iyy>
+          <iyz>0</iyz>
+          <izz>0.045</izz>
+        </inertia>
+      </inertial>
+      <visual name="cad_00">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://jar_robot/meshes/cad/lowered/solid_000.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.5 .55 .59 1</ambient>
+          <diffuse>.5 .55 .59 1</diffuse>
+        </material>
+      </visual>
+      <collision name="cad_body_00">
+        <pose>0.00019241869449615479 3.3229589462280273e-06 0.10638654604554176 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.2750000059604645 0.18000000715255737 0.005000002682209015</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="cad_01">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://jar_robot/meshes/cad/lowered/solid_001.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.5 .55 .59 1</ambient>
+          <diffuse>.5 .55 .59 1</diffuse>
+        </material>
+      </visual>
+      <collision name="cad_body_01">
+        <pose>0.12269242480397224 -0.004996678791940212 0.1228865496814251 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.0299999937415123 0.0279999990016222 0.028000004589557648</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="cad_02">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://jar_robot/meshes/cad/lowered/solid_002.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.5 .55 .59 1</ambient>
+          <diffuse>.5 .55 .59 1</diffuse>
+        </material>
+      </visual>
+      <collision name="cad_body_02">
+        <pose>0.14209242165088654 -0.004996671341359615 0.12088654562830925 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.008799999952316284 0.025199996307492256 0.023999996483325958</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="cad_03">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://jar_robot/meshes/cad/lowered/solid_003.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.5 .55 .59 1</ambient>
+          <diffuse>.5 .55 .59 1</diffuse>
+        </material>
+      </visual>
+      <collision name="cad_body_03">
+        <pose>0.08569242805242538 0.017595811747014523 0.08588654547929764 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003999993205070496 0.003999998793005943 0.035999998450279236</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="cad_04">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://jar_robot/meshes/cad/lowered/solid_004.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.5 .55 .59 1</ambient>
+          <diffuse>.5 .55 .59 1</diffuse>
+        </material>
+      </visual>
+      <collision name="cad_body_04">
+        <pose>0.08569242805242538 -0.0274041797965765 0.08588654547929764 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003999993205070496 0.0040000006556510925 0.035999998450279236</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="cad_05">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://jar_robot/meshes/cad/lowered/solid_005.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.5 .55 .59 1</ambient>
+          <diffuse>.5 .55 .59 1</diffuse>
+        </material>
+      </visual>
+      <collision name="cad_body_05">
+        <pose>0.13069242984056473 -0.0274041797965765 0.08588654547929764 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003999993205070496 0.0040000006556510925 0.035999998450279236</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="cad_06">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://jar_robot/meshes/cad/lowered/solid_006.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.5 .55 .59 1</ambient>
+          <diffuse>.5 .55 .59 1</diffuse>
+        </material>
+      </visual>
+      <collision name="cad_body_06">
+        <pose>0.13069242984056473 0.017595811747014523 0.08588654547929764 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003999993205070496 0.003999998793005943 0.035999998450279236</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="cad_07">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://jar_robot/meshes/cad/lowered/solid_007.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.5 .55 .59 1</ambient>
+          <diffuse>.5 .55 .59 1</diffuse>
+        </material>
+      </visual>
+      <collision name="cad_body_07">
+        <pose>0.10819241777062416 -0.004904179833829403 0.06638654693961143 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.0520000085234642 0.05199999921023846 0.00299999862909317</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="cad_08">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://jar_robot/meshes/cad/lowered/solid_008.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.5 .55 .59 1</ambient>
+          <diffuse>.5 .55 .59 1</diffuse>
+        </material>
+      </visual>
+      <collision name="cad_body_08">
+        <pose>0.10819241032004356 -0.004904179833829403 0.08488654717803001 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.03689999133348465 0.0368999931961298 0.03400000184774399</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="cad_09">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://jar_robot/meshes/cad/lowered/solid_009.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.5 .55 .59 1</ambient>
+          <diffuse>.5 .55 .59 1</diffuse>
+        </material>
+      </visual>
+      <collision name="cad_body_09">
+        <pose>0.12269243225455284 -0.08099666982889175 0.07888654619455338 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.004999883472919464 0.004999861121177673 0.04999999701976776</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="cad_10">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://jar_robot/meshes/cad/lowered/solid_010.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.5 .55 .59 1</ambient>
+          <diffuse>.5 .55 .59 1</diffuse>
+        </material>
+      </visual>
+      <collision name="cad_body_10">
+        <pose>-0.12230757623910904 -0.08099666982889175 0.07888654619455338 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.0049929022789001465 0.0049929022789001465 0.04999999701976776</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="cad_11">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://jar_robot/meshes/cad/lowered/solid_011.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.5 .55 .59 1</ambient>
+          <diffuse>.5 .55 .59 1</diffuse>
+        </material>
+      </visual>
+      <collision name="cad_body_11">
+        <pose>0.12269242480397224 0.0810033269226551 0.07888654619455338 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.004997067153453827 0.004997082054615021 0.04999999701976776</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="cad_12">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://jar_robot/meshes/cad/lowered/solid_012.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.5 .55 .59 1</ambient>
+          <diffuse>.5 .55 .59 1</diffuse>
+        </material>
+      </visual>
+      <collision name="cad_body_12">
+        <pose>-0.12230757623910904 0.0810033306479454 0.07888654619455338 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.004997551441192627 0.004997551441192627 0.04999999701976776</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="cad_16">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://jar_robot/meshes/cad/lowered/solid_016.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.5 .55 .59 1</ambient>
+          <diffuse>.5 .55 .59 1</diffuse>
+        </material>
+      </visual>
+      <collision name="cad_body_16">
+        <pose>3.7401914596557617e-06 -0.00028132274746894836 0.05138654634356499 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.27537134289741516 0.18059251457452774 0.005000002682209015</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="cad_18">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://jar_robot/meshes/cad/lowered/solid_018.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.5 .55 .59 1</ambient>
+          <diffuse>.5 .55 .59 1</diffuse>
+        </material>
+      </visual>
+      <collision name="cad_body_18">
+        <pose>0.04209430702030659 0.038620905950665474 0.028877067379653454 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.004499983042478561 0.004499983042478561 0.040000008419156075</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="cad_19">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://jar_robot/meshes/cad/lowered/solid_019.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.5 .55 .59 1</ambient>
+          <diffuse>.5 .55 .59 1</diffuse>
+        </material>
+      </visual>
+      <collision name="cad_body_19">
+        <pose>-0.042086852714419365 -0.03918354585766792 0.02878478169441223 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.004499983042478561 0.00449998676776886 0.040000006556510925</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="cad_20">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://jar_robot/meshes/cad/lowered/solid_020.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.5 .55 .59 1</ambient>
+          <diffuse>.5 .55 .59 1</diffuse>
+        </material>
+      </visual>
+      <collision name="cad_body_20">
+        <pose>0.041912924498319626 -0.03937888890504837 0.028886545915156603 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.00449998676776886 0.00449998676776886 0.039999998174607754</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="cad_21">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://jar_robot/meshes/cad/lowered/solid_021.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.5 .55 .59 1</ambient>
+          <diffuse>.5 .55 .59 1</diffuse>
+        </material>
+      </visual>
+      <collision name="cad_body_21">
+        <pose>-0.041905464604496956 0.038816241547465324 0.028886545915156603 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.004499983042478561 0.004499983042478561 0.039999998174607754</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="cad_22">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://jar_robot/meshes/cad/lowered/solid_022.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.5 .55 .59 1</ambient>
+          <diffuse>.5 .55 .59 1</diffuse>
+        </material>
+      </visual>
+      <collision name="cad_body_22">
+        <pose>3.727152943611145e-06 -0.00028132088482379913 0.00738654681481421 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.12021361663937569 0.1002601869404316 0.003000000026077032</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="cad_23">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://jar_robot/meshes/cad/lowered/solid_023.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.5 .55 .59 1</ambient>
+          <diffuse>.5 .55 .59 1</diffuse>
+        </material>
+      </visual>
+      <collision name="cad_body_23">
+        <pose>3.723427653312683e-06 -0.0002813190221786499 0.027386546600610018 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.07810443267226219 0.065134696662426 0.036999999545514584</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="cad_24">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://jar_robot/meshes/cad/lowered/solid_024.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.5 .55 .59 1</ambient>
+          <diffuse>.5 .55 .59 1</diffuse>
+        </material>
+      </visual>
+      <collision name="cad_body_24">
+        <pose>-3.2354146242141724e-06 -0.0032759346067905426 0.05888654664158821 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.05619750916957855 0.0851299986243248 0.009999997913837433</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="cad_25">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://jar_robot/meshes/cad/lowered/solid_025.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.5 .55 .59 1</ambient>
+          <diffuse>.5 .55 .59 1</diffuse>
+        </material>
+      </visual>
+      <collision name="cad_body_25">
+        <pose>-0.0790992770344019 -0.007750367745757103 0.06348654627799988 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.05740448459982872 0.09907450154423714 0.019199997186660767</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="cad_26">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://jar_robot/meshes/cad/lowered/solid_026.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.65 .32 .07 1</ambient>
+          <diffuse>.65 .32 .07 1</diffuse>
+        </material>
+      </visual>
+      <visual name="cad_28">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://jar_robot/meshes/cad/lowered/solid_028.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.65 .32 .07 1</ambient>
+          <diffuse>.65 .32 .07 1</diffuse>
+        </material>
+      </visual>
+      <collision name="cad_body_28">
+        <pose>-0.07230758108198643 0.028253325377590954 0.1488865464925766 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.05400000140070915 0.060500008752569556 0.019499987363815308</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="cad_29">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://jar_robot/meshes/cad/lowered/solid_029.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.65 .32 .07 1</ambient>
+          <diffuse>.65 .32 .07 1</diffuse>
+        </material>
+      </visual>
+      <collision name="cad_body_29">
+        <pose>-0.07230757921934128 0.046503329649567604 0.14288654550909996 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.06000000238418579 0.04700000211596489 0.06799999624490738</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="cad_44">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://jar_robot/meshes/cad/lowered/solid_044.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.65 .32 .07 1</ambient>
+          <diffuse>.65 .32 .07 1</diffuse>
+        </material>
+      </visual>
+      <collision name="cad_body_44">
+        <pose>0.05169242061674595 0.04300333000719547 0.11578026786446571 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.004994917660951614 0.0020000003278255463 0.004994906485080719</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="cad_45">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://jar_robot/meshes/cad/lowered/solid_045.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.65 .32 .07 1</ambient>
+          <diffuse>.65 .32 .07 1</diffuse>
+        </material>
+      </visual>
+      <collision name="cad_body_45">
+        <pose>0.05169242061674595 -0.04299668036401272 0.11578026786446571 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.00499952957034111 0.0020000003278255463 0.004999540746212006</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="cad_46">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://jar_robot/meshes/cad/lowered/solid_046.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.65 .32 .07 1</ambient>
+          <diffuse>.65 .32 .07 1</diffuse>
+        </material>
+      </visual>
+      <collision name="cad_body_46">
+        <pose>0.05169242061674595 0.041003329679369926 0.11578027158975601 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.004992235451936722 0.0020000003278255463 0.004992246627807617</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="cad_47">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://jar_robot/meshes/cad/lowered/solid_047.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.65 .32 .07 1</ambient>
+          <diffuse>.65 .32 .07 1</diffuse>
+        </material>
+      </visual>
+      <collision name="cad_body_47">
+        <pose>0.05169242061674595 -0.04099668003618717 0.11578026786446571 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.00499952957034111 0.0020000003278255463 0.004999540746212006</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="cad_51">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://jar_robot/meshes/cad/lowered/solid_051.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.65 .32 .07 1</ambient>
+          <diffuse>.65 .32 .07 1</diffuse>
+        </material>
+      </visual>
+      <collision name="cad_body_51">
+        <pose>0.017692427150905132 3.3248215913772583e-06 0.11438654735684395 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.0800000000745058 0.08000000938773155 0.010999999940395355</size>
+          </box>
+        </geometry>
+      </collision>
+    </link>
+    <link name="front_left_wheel">
+      <pose>0.0825 0.113 0.0325 -1.5707963267948966 0.0 0.0</pose>
+      <inertial>
+        <mass>0.08</mass>
+        <inertia>
+          <ixx>0.0000338</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.0000338</iyy>
+          <iyz>0</iyz>
+          <izz>0.0000338</izz>
+        </inertia>
+      </inertial>
+      <collision name="collision">
+        <geometry>
+          <cylinder>
+            <radius>.0325</radius>
+            <length>.001</length>
+          </cylinder>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>0.0</mu2>
+              <fdir1 gz:expressed_in="base_link">1 -1 0</fdir1>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name="cad_wheel">
+        <pose relative_to="__model__">0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://jar_robot/meshes/cad/lowered/solid_015.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.18 .48 .36 1</ambient>
+          <diffuse>.18 .48 .36 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <link name="rear_left_wheel">
+      <pose>-0.0825 0.113 0.0325 -1.5707963267948966 0.0 0.0</pose>
+      <inertial>
+        <mass>0.08</mass>
+        <inertia>
+          <ixx>0.0000338</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.0000338</iyy>
+          <iyz>0</iyz>
+          <izz>0.0000338</izz>
+        </inertia>
+      </inertial>
+      <collision name="collision">
+        <geometry>
+          <cylinder>
+            <radius>.0325</radius>
+            <length>.001</length>
+          </cylinder>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>0.0</mu2>
+              <fdir1 gz:expressed_in="base_link">1 1 0</fdir1>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name="cad_wheel">
+        <pose relative_to="__model__">0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://jar_robot/meshes/cad/lowered/solid_017.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.18 .48 .36 1</ambient>
+          <diffuse>.18 .48 .36 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <link name="front_right_wheel">
+      <pose>0.0825 -0.113 0.0325 -1.5707963267948966 0.0 0.0</pose>
+      <inertial>
+        <mass>0.08</mass>
+        <inertia>
+          <ixx>0.0000338</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.0000338</iyy>
+          <iyz>0</iyz>
+          <izz>0.0000338</izz>
+        </inertia>
+      </inertial>
+      <collision name="collision">
+        <geometry>
+          <cylinder>
+            <radius>.0325</radius>
+            <length>.001</length>
+          </cylinder>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>0.0</mu2>
+              <fdir1 gz:expressed_in="base_link">1 1 0</fdir1>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name="cad_wheel">
+        <pose relative_to="__model__">0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://jar_robot/meshes/cad/lowered/solid_013.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.18 .48 .36 1</ambient>
+          <diffuse>.18 .48 .36 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <link name="rear_right_wheel">
+      <pose>-0.0825 -0.113 0.0325 -1.5707963267948966 0.0 0.0</pose>
+      <inertial>
+        <mass>0.08</mass>
+        <inertia>
+          <ixx>0.0000338</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.0000338</iyy>
+          <iyz>0</iyz>
+          <izz>0.0000338</izz>
+        </inertia>
+      </inertial>
+      <collision name="collision">
+        <geometry>
+          <cylinder>
+            <radius>.0325</radius>
+            <length>.001</length>
+          </cylinder>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>0.0</mu2>
+              <fdir1 gz:expressed_in="base_link">1 -1 0</fdir1>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name="cad_wheel">
+        <pose relative_to="__model__">0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://jar_robot/meshes/cad/lowered/solid_014.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.18 .48 .36 1</ambient>
+          <diffuse>.18 .48 .36 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <joint name="front_left_wheel_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>front_left_wheel</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+      </axis>
+    </joint>
+    <joint name="rear_left_wheel_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>rear_left_wheel</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+      </axis>
+    </joint>
+    <joint name="front_right_wheel_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>front_right_wheel</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+      </axis>
+    </joint>
+    <joint name="rear_right_wheel_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>rear_right_wheel</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+      </axis>
+    </joint>
+    <link name="laser">
+      <pose>0.10819 -0.0049 0.094 0 0 0</pose>
+      <inertial>
+        <mass>0.05</mass>
+        <inertia>
+          <ixx>0.00002</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.00002</iyy>
+          <iyz>0</iyz>
+          <izz>0.00002</izz>
+        </inertia>
+      </inertial>
+      <sensor name="lidar" type="gpu_lidar">
+        <pose>0 0 0 0 0 0</pose>
+        <topic>scan</topic>
+        <gz_frame_id>laser</gz_frame_id>
+        <update_rate>10</update_rate>
+        <lidar>
+          <scan>
+            <horizontal>
+              <samples>360</samples>
+              <resolution>1</resolution>
+              <min_angle>-3.141592653589793</min_angle>
+              <max_angle>3.141592653589793</max_angle>
+            </horizontal>
+          </scan>
+          <range>
+            <min>0.05</min>
+            <max>12.0</max>
+            <resolution>0.01</resolution>
+          </range>
+        </lidar>
+        <always_on>1</always_on>
+        <visualize>1</visualize>
+      </sensor>
+    </link>
+    <joint name="laser_joint" type="fixed">
+      <parent>base_link</parent>
+      <child>laser</child>
+    </joint>
+    <link name="camera">
+      <pose>0.1476 -0.005 0.1219 0 -0.12 0</pose>
+      <inertial>
+        <mass>0.05</mass>
+        <inertia>
+          <ixx>0.00002</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.00002</iyy>
+          <iyz>0</iyz>
+          <izz>0.00002</izz>
+        </inertia>
+      </inertial>
+      <sensor name="camera" type="camera">
+        <pose>0 0 0 0 0 0</pose>
+        <topic>camera</topic>
+        <gz_frame_id>camera_optical_frame</gz_frame_id>
+        <update_rate>10</update_rate>
+        <camera>
+          <!-- IMX708 standard lens, nominal full-array 16:9 projection. -->
+          <camera_info_topic>/camera/camera_info</camera_info_topic>
+          <horizontal_fov>1.1950</horizontal_fov>
+          <image>
+            <width>1280</width>
+            <height>720</height>
+            <format>R8G8B8</format>
+          </image>
+          <clip>
+            <near>0.05</near>
+            <far>20</far>
+          </clip>
+          <lens>
+            <intrinsics><fx>940.476</fx><fy>940.476</fy><cx>639.5</cx><cy>359.5</cy><s>0</s></intrinsics>
+          </lens>
+        </camera>
+        <always_on>1</always_on>
+        <visualize>false</visualize>
+      </sensor>
+    </link>
+    <joint name="camera_joint" type="fixed">
+      <parent>base_link</parent>
+      <child>camera</child>
+    </joint>
+    <link name="lift_platform">
+      <pose>0 0 0 0 0 0</pose>
+      <inertial>
+        <mass>0.15</mass>
+        <inertia>
+          <ixx>0.000725</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.00113</iyy>
+          <iyz>0</iyz>
+          <izz>0.001845</izz>
+        </inertia>
+      </inertial>
+      <visual name="cad_42">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://jar_robot/meshes/cad/lowered/solid_042.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.65 .32 .07 1</ambient>
+          <diffuse>.65 .32 .07 1</diffuse>
+        </material>
+      </visual>
+      <collision name="cad_platform">
+        <pose>0.04276127368211746 3.3248215913772583e-06 0.14023382723331451 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.14999908208847046 0.10000000521540642 0.005</size>
+          </box>
+        </geometry>
+      </collision>
+    </link>
+    <joint name="lift_joint" type="prismatic">
+      <parent>base_link</parent>
+      <child>lift_platform</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>0</lower>
+          <upper>.10006</upper>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-pose-publisher-system" name="gz::sim::systems::PosePublisher">
+      <topic>/model/jar_robot/pose</topic>
+      <publish_link_pose>false</publish_link_pose>
+      <publish_model_pose>true</publish_model_pose>
+      <publish_nested_model_pose>true</publish_nested_model_pose>
+      <publish_collision_pose>false</publish_collision_pose>
+      <publish_visual_pose>false</publish_visual_pose>
+      <publish_sensor_pose>false</publish_sensor_pose>
+      <use_pose_vector_msg>false</use_pose_vector_msg>
+      <update_frequency>30</update_frequency>
+    </plugin>
+    <plugin filename="gz-sim-mecanum-drive-system" name="gz::sim::systems::MecanumDrive">
+      <front_left_joint>front_left_wheel_joint</front_left_joint>
+      <front_right_joint>front_right_wheel_joint</front_right_joint>
+      <back_left_joint>rear_left_wheel_joint</back_left_joint>
+      <back_right_joint>rear_right_wheel_joint</back_right_joint>
+      <wheel_separation>.225</wheel_separation>
+      <wheelbase>.165</wheelbase>
+      <wheel_radius>0.0325</wheel_radius>
+      <min_acceleration>-5</min_acceleration>
+      <max_acceleration>5</max_acceleration>
+      <frame_id>odom</frame_id>
+      <child_frame_id>base_link</child_frame_id>
+      <odom_publish_frequency>50</odom_publish_frequency>
+      <odom_topic>/model/jar_robot/odometry</odom_topic>
+      <tf_topic>/model/jar_robot/tf</tf_topic>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>lift_joint</joint_name>
+      <topic>/model/jar_robot/fork/cmd_pos</topic>
+      <p_gain>2000</p_gain>
+      <i_gain>800</i_gain>
+      <d_gain>50</d_gain>
+      <cmd_max>30</cmd_max>
+      <cmd_min>-30</cmd_min>
+      <i_max>20</i_max>
+      <i_min>-20</i_min>
+    </plugin>
+    <plugin filename="gz-sim-detachable-joint-system" name="gz::sim::systems::DetachableJoint">
+      <parent_link>lift_platform</parent_link>
+      <child_model>rack_a</child_model>
+      <child_link>body</child_link>
+      <attach_topic>/model/jar_robot/attach/rack_a</attach_topic>
+      <detach_topic>/model/jar_robot/detach/rack_a</detach_topic>
+      <output_topic>/model/jar_robot/rack_a/state</output_topic>
+    </plugin>
+    <plugin filename="gz-sim-detachable-joint-system" name="gz::sim::systems::DetachableJoint">
+      <parent_link>lift_platform</parent_link>
+      <child_model>rack_b</child_model>
+      <child_link>body</child_link>
+      <attach_topic>/model/jar_robot/attach/rack_b</attach_topic>
+      <detach_topic>/model/jar_robot/detach/rack_b</detach_topic>
+      <output_topic>/model/jar_robot/rack_b/state</output_topic>
+    </plugin>
+    <plugin filename="gz-sim-detachable-joint-system" name="gz::sim::systems::DetachableJoint">
+      <parent_link>lift_platform</parent_link>
+      <child_model>rack_c</child_model>
+      <child_link>body</child_link>
+      <attach_topic>/model/jar_robot/attach/rack_c</attach_topic>
+      <detach_topic>/model/jar_robot/detach/rack_c</detach_topic>
+      <output_topic>/model/jar_robot/rack_c/state</output_topic>
+    </plugin>
+    <plugin filename="gz-sim-detachable-joint-system" name="gz::sim::systems::DetachableJoint">
+      <parent_link>lift_platform</parent_link>
+      <child_model>rack_d</child_model>
+      <child_link>body</child_link>
+      <attach_topic>/model/jar_robot/attach/rack_d</attach_topic>
+      <detach_topic>/model/jar_robot/detach/rack_d</detach_topic>
+      <output_topic>/model/jar_robot/rack_d/state</output_topic>
+    </plugin>
+    <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+      <joint_name>lift_joint</joint_name>
+      <topic>/model/jar_robot/joint_state</topic>
+    </plugin>
+    <link name="cad_27_x">
+      <pose>-0.0612402344122529 3.3208634704351425e-06 0.1176365502178669 0 0 0</pose>
+      <inertial>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>1e-05</ixx>
+          <iyy>1e-05</iyy>
+          <izz>1e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+    </link>
+    <joint name="cad_27_x_joint" type="prismatic">
+      <parent>base_link</parent>
+      <child>cad_27_x</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-0.2</lower>
+          <upper>0.2</upper>
+          <effort>100</effort>
+          <velocity>2</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>cad_27_x_joint</joint_name>
+      <topic>/model/jar_robot/cad/cad_27_x_joint</topic>
+      <p_gain>200</p_gain>
+      <d_gain>5</d_gain>
+      <cmd_max>100</cmd_max>
+      <cmd_min>-100</cmd_min>
+    </plugin>
+    <link name="cad_27_z">
+      <pose>-0.0612402344122529 3.3208634704351425e-06 0.1176365502178669 0 0 0</pose>
+      <inertial>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>1e-05</ixx>
+          <iyy>1e-05</iyy>
+          <izz>1e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+    </link>
+    <joint name="cad_27_z_joint" type="prismatic">
+      <parent>cad_27_x</parent>
+      <child>cad_27_z</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-0.2</lower>
+          <upper>0.2</upper>
+          <effort>100</effort>
+          <velocity>2</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>cad_27_z_joint</joint_name>
+      <topic>/model/jar_robot/cad/cad_27_z_joint</topic>
+      <p_gain>200</p_gain>
+      <d_gain>5</d_gain>
+      <cmd_max>100</cmd_max>
+      <cmd_min>-100</cmd_min>
+    </plugin>
+    <link name="cad_27_r">
+      <pose>-0.0612402344122529 3.3208634704351425e-06 0.1176365502178669 0 0 0</pose>
+      <inertial>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>1e-05</ixx>
+          <iyy>1e-05</iyy>
+          <izz>1e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <visual name="cad_27">
+        <pose>0.0612402344122529 -3.3208634704351425e-06 -0.1176365502178669 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://jar_robot/meshes/cad/lowered/solid_027.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.65 .32 .07 1</ambient>
+          <diffuse>.65 .32 .07 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <joint name="cad_27_r_joint" type="revolute">
+      <parent>cad_27_z</parent>
+      <child>cad_27_r</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-3.141592653589793</lower>
+          <upper>3.141592653589793</upper>
+          <effort>100</effort>
+          <velocity>2</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>cad_27_r_joint</joint_name>
+      <topic>/model/jar_robot/cad/cad_27_r_joint</topic>
+      <p_gain>200</p_gain>
+      <d_gain>5</d_gain>
+      <cmd_max>100</cmd_max>
+      <cmd_min>-100</cmd_min>
+    </plugin>
+    <link name="cad_30_x">
+      <pose>0.02192639885470271 0.04500332847237587 0.11951977014541626 0 0 0</pose>
+      <inertial>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>1e-05</ixx>
+          <iyy>1e-05</iyy>
+          <izz>1e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+    </link>
+    <joint name="cad_30_x_joint" type="prismatic">
+      <parent>base_link</parent>
+      <child>cad_30_x</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-0.2</lower>
+          <upper>0.2</upper>
+          <effort>100</effort>
+          <velocity>2</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>cad_30_x_joint</joint_name>
+      <topic>/model/jar_robot/cad/cad_30_x_joint</topic>
+      <p_gain>200</p_gain>
+      <d_gain>5</d_gain>
+      <cmd_max>100</cmd_max>
+      <cmd_min>-100</cmd_min>
+    </plugin>
+    <link name="cad_30_z">
+      <pose>0.02192639885470271 0.04500332847237587 0.11951977014541626 0 0 0</pose>
+      <inertial>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>1e-05</ixx>
+          <iyy>1e-05</iyy>
+          <izz>1e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+    </link>
+    <joint name="cad_30_z_joint" type="prismatic">
+      <parent>cad_30_x</parent>
+      <child>cad_30_z</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-0.2</lower>
+          <upper>0.2</upper>
+          <effort>100</effort>
+          <velocity>2</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>cad_30_z_joint</joint_name>
+      <topic>/model/jar_robot/cad/cad_30_z_joint</topic>
+      <p_gain>200</p_gain>
+      <d_gain>5</d_gain>
+      <cmd_max>100</cmd_max>
+      <cmd_min>-100</cmd_min>
+    </plugin>
+    <link name="cad_30_r">
+      <pose>0.02192639885470271 0.04500332847237587 0.11951977014541626 0 0 0</pose>
+      <inertial>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>1e-05</ixx>
+          <iyy>1e-05</iyy>
+          <izz>1e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <visual name="cad_30">
+        <pose>-0.02192639885470271 -0.04500332847237587 -0.11951977014541626 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://jar_robot/meshes/cad/lowered/solid_030.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.65 .32 .07 1</ambient>
+          <diffuse>.65 .32 .07 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <joint name="cad_30_r_joint" type="revolute">
+      <parent>cad_30_z</parent>
+      <child>cad_30_r</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-3.141592653589793</lower>
+          <upper>3.141592653589793</upper>
+          <effort>100</effort>
+          <velocity>2</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>cad_30_r_joint</joint_name>
+      <topic>/model/jar_robot/cad/cad_30_r_joint</topic>
+      <p_gain>200</p_gain>
+      <d_gain>5</d_gain>
+      <cmd_max>100</cmd_max>
+      <cmd_min>-100</cmd_min>
+    </plugin>
+    <link name="cad_31_x">
+      <pose>0.02193955983966589 0.04300333000719547 0.12689251080155373 0 0 0</pose>
+      <inertial>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>1e-05</ixx>
+          <iyy>1e-05</iyy>
+          <izz>1e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+    </link>
+    <joint name="cad_31_x_joint" type="prismatic">
+      <parent>base_link</parent>
+      <child>cad_31_x</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-0.2</lower>
+          <upper>0.2</upper>
+          <effort>100</effort>
+          <velocity>2</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>cad_31_x_joint</joint_name>
+      <topic>/model/jar_robot/cad/cad_31_x_joint</topic>
+      <p_gain>200</p_gain>
+      <d_gain>5</d_gain>
+      <cmd_max>100</cmd_max>
+      <cmd_min>-100</cmd_min>
+    </plugin>
+    <link name="cad_31_z">
+      <pose>0.02193955983966589 0.04300333000719547 0.12689251080155373 0 0 0</pose>
+      <inertial>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>1e-05</ixx>
+          <iyy>1e-05</iyy>
+          <izz>1e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+    </link>
+    <joint name="cad_31_z_joint" type="prismatic">
+      <parent>cad_31_x</parent>
+      <child>cad_31_z</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-0.2</lower>
+          <upper>0.2</upper>
+          <effort>100</effort>
+          <velocity>2</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>cad_31_z_joint</joint_name>
+      <topic>/model/jar_robot/cad/cad_31_z_joint</topic>
+      <p_gain>200</p_gain>
+      <d_gain>5</d_gain>
+      <cmd_max>100</cmd_max>
+      <cmd_min>-100</cmd_min>
+    </plugin>
+    <link name="cad_31_r">
+      <pose>0.02193955983966589 0.04300333000719547 0.12689251080155373 0 0 0</pose>
+      <inertial>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>1e-05</ixx>
+          <iyy>1e-05</iyy>
+          <izz>1e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <visual name="cad_31">
+        <pose>-0.02193955983966589 -0.04300333000719547 -0.12689251080155373 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://jar_robot/meshes/cad/lowered/solid_031.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.65 .32 .07 1</ambient>
+          <diffuse>.65 .32 .07 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <joint name="cad_31_r_joint" type="revolute">
+      <parent>cad_31_z</parent>
+      <child>cad_31_r</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-3.141592653589793</lower>
+          <upper>3.141592653589793</upper>
+          <effort>100</effort>
+          <velocity>2</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>cad_31_r_joint</joint_name>
+      <topic>/model/jar_robot/cad/cad_31_r_joint</topic>
+      <p_gain>200</p_gain>
+      <d_gain>5</d_gain>
+      <cmd_max>100</cmd_max>
+      <cmd_min>-100</cmd_min>
+    </plugin>
+    <link name="cad_32_x">
+      <pose>0.017723936587572098 3.3248215913772583e-06 0.1320408210158348 0 0 0</pose>
+      <inertial>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>1e-05</ixx>
+          <iyy>1e-05</iyy>
+          <izz>1e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+    </link>
+    <joint name="cad_32_x_joint" type="prismatic">
+      <parent>base_link</parent>
+      <child>cad_32_x</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-0.2</lower>
+          <upper>0.2</upper>
+          <effort>100</effort>
+          <velocity>2</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>cad_32_x_joint</joint_name>
+      <topic>/model/jar_robot/cad/cad_32_x_joint</topic>
+      <p_gain>200</p_gain>
+      <d_gain>5</d_gain>
+      <cmd_max>100</cmd_max>
+      <cmd_min>-100</cmd_min>
+    </plugin>
+    <link name="cad_32_z">
+      <pose>0.017723936587572098 3.3248215913772583e-06 0.1320408210158348 0 0 0</pose>
+      <inertial>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>1e-05</ixx>
+          <iyy>1e-05</iyy>
+          <izz>1e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+    </link>
+    <joint name="cad_32_z_joint" type="prismatic">
+      <parent>cad_32_x</parent>
+      <child>cad_32_z</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-0.2</lower>
+          <upper>0.2</upper>
+          <effort>100</effort>
+          <velocity>2</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>cad_32_z_joint</joint_name>
+      <topic>/model/jar_robot/cad/cad_32_z_joint</topic>
+      <p_gain>200</p_gain>
+      <d_gain>5</d_gain>
+      <cmd_max>100</cmd_max>
+      <cmd_min>-100</cmd_min>
+    </plugin>
+    <link name="cad_32_r">
+      <pose>0.017723936587572098 3.3248215913772583e-06 0.1320408210158348 0 0 0</pose>
+      <inertial>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>1e-05</ixx>
+          <iyy>1e-05</iyy>
+          <izz>1e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <visual name="cad_32">
+        <pose>-0.017723936587572098 -3.3248215913772583e-06 -0.1320408210158348 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://jar_robot/meshes/cad/lowered/solid_032.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.65 .32 .07 1</ambient>
+          <diffuse>.65 .32 .07 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <joint name="cad_32_r_joint" type="revolute">
+      <parent>cad_32_z</parent>
+      <child>cad_32_r</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-3.141592653589793</lower>
+          <upper>3.141592653589793</upper>
+          <effort>100</effort>
+          <velocity>2</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>cad_32_r_joint</joint_name>
+      <topic>/model/jar_robot/cad/cad_32_r_joint</topic>
+      <p_gain>200</p_gain>
+      <d_gain>5</d_gain>
+      <cmd_max>100</cmd_max>
+      <cmd_min>-100</cmd_min>
+    </plugin>
+    <link name="cad_33_x">
+      <pose>0.02193955983966589 -0.04299668036401272 0.12689251080155373 0 0 0</pose>
+      <inertial>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>1e-05</ixx>
+          <iyy>1e-05</iyy>
+          <izz>1e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+    </link>
+    <joint name="cad_33_x_joint" type="prismatic">
+      <parent>base_link</parent>
+      <child>cad_33_x</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-0.2</lower>
+          <upper>0.2</upper>
+          <effort>100</effort>
+          <velocity>2</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>cad_33_x_joint</joint_name>
+      <topic>/model/jar_robot/cad/cad_33_x_joint</topic>
+      <p_gain>200</p_gain>
+      <d_gain>5</d_gain>
+      <cmd_max>100</cmd_max>
+      <cmd_min>-100</cmd_min>
+    </plugin>
+    <link name="cad_33_z">
+      <pose>0.02193955983966589 -0.04299668036401272 0.12689251080155373 0 0 0</pose>
+      <inertial>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>1e-05</ixx>
+          <iyy>1e-05</iyy>
+          <izz>1e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+    </link>
+    <joint name="cad_33_z_joint" type="prismatic">
+      <parent>cad_33_x</parent>
+      <child>cad_33_z</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-0.2</lower>
+          <upper>0.2</upper>
+          <effort>100</effort>
+          <velocity>2</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>cad_33_z_joint</joint_name>
+      <topic>/model/jar_robot/cad/cad_33_z_joint</topic>
+      <p_gain>200</p_gain>
+      <d_gain>5</d_gain>
+      <cmd_max>100</cmd_max>
+      <cmd_min>-100</cmd_min>
+    </plugin>
+    <link name="cad_33_r">
+      <pose>0.02193955983966589 -0.04299668036401272 0.12689251080155373 0 0 0</pose>
+      <inertial>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>1e-05</ixx>
+          <iyy>1e-05</iyy>
+          <izz>1e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <visual name="cad_33">
+        <pose>-0.02193955983966589 0.04299668036401272 -0.12689251080155373 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://jar_robot/meshes/cad/lowered/solid_033.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.65 .32 .07 1</ambient>
+          <diffuse>.65 .32 .07 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <joint name="cad_33_r_joint" type="revolute">
+      <parent>cad_33_z</parent>
+      <child>cad_33_r</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-3.141592653589793</lower>
+          <upper>3.141592653589793</upper>
+          <effort>100</effort>
+          <velocity>2</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>cad_33_r_joint</joint_name>
+      <topic>/model/jar_robot/cad/cad_33_r_joint</topic>
+      <p_gain>200</p_gain>
+      <d_gain>5</d_gain>
+      <cmd_max>100</cmd_max>
+      <cmd_min>-100</cmd_min>
+    </plugin>
+    <link name="cad_34_x">
+      <pose>0.05171874165534973 -0.04099668003618717 0.13052573800086975 0 0 0</pose>
+      <inertial>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>1e-05</ixx>
+          <iyy>1e-05</iyy>
+          <izz>1e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+    </link>
+    <joint name="cad_34_x_joint" type="prismatic">
+      <parent>base_link</parent>
+      <child>cad_34_x</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-0.2</lower>
+          <upper>0.2</upper>
+          <effort>100</effort>
+          <velocity>2</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>cad_34_x_joint</joint_name>
+      <topic>/model/jar_robot/cad/cad_34_x_joint</topic>
+      <p_gain>200</p_gain>
+      <d_gain>5</d_gain>
+      <cmd_max>100</cmd_max>
+      <cmd_min>-100</cmd_min>
+    </plugin>
+    <link name="cad_34_z">
+      <pose>0.05171874165534973 -0.04099668003618717 0.13052573800086975 0 0 0</pose>
+      <inertial>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>1e-05</ixx>
+          <iyy>1e-05</iyy>
+          <izz>1e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+    </link>
+    <joint name="cad_34_z_joint" type="prismatic">
+      <parent>cad_34_x</parent>
+      <child>cad_34_z</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-0.2</lower>
+          <upper>0.2</upper>
+          <effort>100</effort>
+          <velocity>2</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>cad_34_z_joint</joint_name>
+      <topic>/model/jar_robot/cad/cad_34_z_joint</topic>
+      <p_gain>200</p_gain>
+      <d_gain>5</d_gain>
+      <cmd_max>100</cmd_max>
+      <cmd_min>-100</cmd_min>
+    </plugin>
+    <link name="cad_34_r">
+      <pose>0.05171874165534973 -0.04099668003618717 0.13052573800086975 0 0 0</pose>
+      <inertial>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>1e-05</ixx>
+          <iyy>1e-05</iyy>
+          <izz>1e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <visual name="cad_34">
+        <pose>-0.05171874165534973 0.04099668003618717 -0.13052573800086975 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://jar_robot/meshes/cad/lowered/solid_034.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.65 .32 .07 1</ambient>
+          <diffuse>.65 .32 .07 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <joint name="cad_34_r_joint" type="revolute">
+      <parent>cad_34_z</parent>
+      <child>cad_34_r</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-3.141592653589793</lower>
+          <upper>3.141592653589793</upper>
+          <effort>100</effort>
+          <velocity>2</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>cad_34_r_joint</joint_name>
+      <topic>/model/jar_robot/cad/cad_34_r_joint</topic>
+      <p_gain>200</p_gain>
+      <d_gain>5</d_gain>
+      <cmd_max>100</cmd_max>
+      <cmd_min>-100</cmd_min>
+    </plugin>
+    <link name="cad_35_x">
+      <pose>0.02192639885470271 -0.044996680691838264 0.11951977014541626 0 0 0</pose>
+      <inertial>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>1e-05</ixx>
+          <iyy>1e-05</iyy>
+          <izz>1e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+    </link>
+    <joint name="cad_35_x_joint" type="prismatic">
+      <parent>base_link</parent>
+      <child>cad_35_x</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-0.2</lower>
+          <upper>0.2</upper>
+          <effort>100</effort>
+          <velocity>2</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>cad_35_x_joint</joint_name>
+      <topic>/model/jar_robot/cad/cad_35_x_joint</topic>
+      <p_gain>200</p_gain>
+      <d_gain>5</d_gain>
+      <cmd_max>100</cmd_max>
+      <cmd_min>-100</cmd_min>
+    </plugin>
+    <link name="cad_35_z">
+      <pose>0.02192639885470271 -0.044996680691838264 0.11951977014541626 0 0 0</pose>
+      <inertial>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>1e-05</ixx>
+          <iyy>1e-05</iyy>
+          <izz>1e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+    </link>
+    <joint name="cad_35_z_joint" type="prismatic">
+      <parent>cad_35_x</parent>
+      <child>cad_35_z</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-0.2</lower>
+          <upper>0.2</upper>
+          <effort>100</effort>
+          <velocity>2</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>cad_35_z_joint</joint_name>
+      <topic>/model/jar_robot/cad/cad_35_z_joint</topic>
+      <p_gain>200</p_gain>
+      <d_gain>5</d_gain>
+      <cmd_max>100</cmd_max>
+      <cmd_min>-100</cmd_min>
+    </plugin>
+    <link name="cad_35_r">
+      <pose>0.02192639885470271 -0.044996680691838264 0.11951977014541626 0 0 0</pose>
+      <inertial>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>1e-05</ixx>
+          <iyy>1e-05</iyy>
+          <izz>1e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <visual name="cad_35">
+        <pose>-0.02192639885470271 0.044996680691838264 -0.11951977014541626 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://jar_robot/meshes/cad/lowered/solid_035.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.65 .32 .07 1</ambient>
+          <diffuse>.65 .32 .07 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <joint name="cad_35_r_joint" type="revolute">
+      <parent>cad_35_z</parent>
+      <child>cad_35_r</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-3.141592653589793</lower>
+          <upper>3.141592653589793</upper>
+          <effort>100</effort>
+          <velocity>2</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>cad_35_r_joint</joint_name>
+      <topic>/model/jar_robot/cad/cad_35_r_joint</topic>
+      <p_gain>200</p_gain>
+      <d_gain>5</d_gain>
+      <cmd_max>100</cmd_max>
+      <cmd_min>-100</cmd_min>
+    </plugin>
+    <link name="cad_36_x">
+      <pose>0.05171874165534973 0.041003329679369926 0.13052573800086975 0 0 0</pose>
+      <inertial>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>1e-05</ixx>
+          <iyy>1e-05</iyy>
+          <izz>1e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+    </link>
+    <joint name="cad_36_x_joint" type="prismatic">
+      <parent>base_link</parent>
+      <child>cad_36_x</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-0.2</lower>
+          <upper>0.2</upper>
+          <effort>100</effort>
+          <velocity>2</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>cad_36_x_joint</joint_name>
+      <topic>/model/jar_robot/cad/cad_36_x_joint</topic>
+      <p_gain>200</p_gain>
+      <d_gain>5</d_gain>
+      <cmd_max>100</cmd_max>
+      <cmd_min>-100</cmd_min>
+    </plugin>
+    <link name="cad_36_z">
+      <pose>0.05171874165534973 0.041003329679369926 0.13052573800086975 0 0 0</pose>
+      <inertial>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>1e-05</ixx>
+          <iyy>1e-05</iyy>
+          <izz>1e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+    </link>
+    <joint name="cad_36_z_joint" type="prismatic">
+      <parent>cad_36_x</parent>
+      <child>cad_36_z</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-0.2</lower>
+          <upper>0.2</upper>
+          <effort>100</effort>
+          <velocity>2</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>cad_36_z_joint</joint_name>
+      <topic>/model/jar_robot/cad/cad_36_z_joint</topic>
+      <p_gain>200</p_gain>
+      <d_gain>5</d_gain>
+      <cmd_max>100</cmd_max>
+      <cmd_min>-100</cmd_min>
+    </plugin>
+    <link name="cad_36_r">
+      <pose>0.05171874165534973 0.041003329679369926 0.13052573800086975 0 0 0</pose>
+      <inertial>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>1e-05</ixx>
+          <iyy>1e-05</iyy>
+          <izz>1e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <visual name="cad_36">
+        <pose>-0.05171874165534973 -0.041003329679369926 -0.13052573800086975 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://jar_robot/meshes/cad/lowered/solid_036.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.65 .32 .07 1</ambient>
+          <diffuse>.65 .32 .07 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <joint name="cad_36_r_joint" type="revolute">
+      <parent>cad_36_z</parent>
+      <child>cad_36_r</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-3.141592653589793</lower>
+          <upper>3.141592653589793</upper>
+          <effort>100</effort>
+          <velocity>2</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>cad_36_r_joint</joint_name>
+      <topic>/model/jar_robot/cad/cad_36_r_joint</topic>
+      <p_gain>200</p_gain>
+      <d_gain>5</d_gain>
+      <cmd_max>100</cmd_max>
+      <cmd_min>-100</cmd_min>
+    </plugin>
+    <link name="cad_37_x">
+      <pose>0.02193955983966589 -0.04099668003618717 0.12689251080155373 0 0 0</pose>
+      <inertial>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>1e-05</ixx>
+          <iyy>1e-05</iyy>
+          <izz>1e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+    </link>
+    <joint name="cad_37_x_joint" type="prismatic">
+      <parent>base_link</parent>
+      <child>cad_37_x</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-0.2</lower>
+          <upper>0.2</upper>
+          <effort>100</effort>
+          <velocity>2</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>cad_37_x_joint</joint_name>
+      <topic>/model/jar_robot/cad/cad_37_x_joint</topic>
+      <p_gain>200</p_gain>
+      <d_gain>5</d_gain>
+      <cmd_max>100</cmd_max>
+      <cmd_min>-100</cmd_min>
+    </plugin>
+    <link name="cad_37_z">
+      <pose>0.02193955983966589 -0.04099668003618717 0.12689251080155373 0 0 0</pose>
+      <inertial>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>1e-05</ixx>
+          <iyy>1e-05</iyy>
+          <izz>1e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+    </link>
+    <joint name="cad_37_z_joint" type="prismatic">
+      <parent>cad_37_x</parent>
+      <child>cad_37_z</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-0.2</lower>
+          <upper>0.2</upper>
+          <effort>100</effort>
+          <velocity>2</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>cad_37_z_joint</joint_name>
+      <topic>/model/jar_robot/cad/cad_37_z_joint</topic>
+      <p_gain>200</p_gain>
+      <d_gain>5</d_gain>
+      <cmd_max>100</cmd_max>
+      <cmd_min>-100</cmd_min>
+    </plugin>
+    <link name="cad_37_r">
+      <pose>0.02193955983966589 -0.04099668003618717 0.12689251080155373 0 0 0</pose>
+      <inertial>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>1e-05</ixx>
+          <iyy>1e-05</iyy>
+          <izz>1e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <visual name="cad_37">
+        <pose>-0.02193955983966589 0.04099668003618717 -0.12689251080155373 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://jar_robot/meshes/cad/lowered/solid_037.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.65 .32 .07 1</ambient>
+          <diffuse>.65 .32 .07 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <joint name="cad_37_r_joint" type="revolute">
+      <parent>cad_37_z</parent>
+      <child>cad_37_r</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-3.141592653589793</lower>
+          <upper>3.141592653589793</upper>
+          <effort>100</effort>
+          <velocity>2</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>cad_37_r_joint</joint_name>
+      <topic>/model/jar_robot/cad/cad_37_r_joint</topic>
+      <p_gain>200</p_gain>
+      <d_gain>5</d_gain>
+      <cmd_max>100</cmd_max>
+      <cmd_min>-100</cmd_min>
+    </plugin>
+    <link name="cad_38_x">
+      <pose>0.02192639885470271 -0.04299668036401272 0.11951978132128716 0 0 0</pose>
+      <inertial>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>1e-05</ixx>
+          <iyy>1e-05</iyy>
+          <izz>1e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+    </link>
+    <joint name="cad_38_x_joint" type="prismatic">
+      <parent>base_link</parent>
+      <child>cad_38_x</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-0.2</lower>
+          <upper>0.2</upper>
+          <effort>100</effort>
+          <velocity>2</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>cad_38_x_joint</joint_name>
+      <topic>/model/jar_robot/cad/cad_38_x_joint</topic>
+      <p_gain>200</p_gain>
+      <d_gain>5</d_gain>
+      <cmd_max>100</cmd_max>
+      <cmd_min>-100</cmd_min>
+    </plugin>
+    <link name="cad_38_z">
+      <pose>0.02192639885470271 -0.04299668036401272 0.11951978132128716 0 0 0</pose>
+      <inertial>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>1e-05</ixx>
+          <iyy>1e-05</iyy>
+          <izz>1e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+    </link>
+    <joint name="cad_38_z_joint" type="prismatic">
+      <parent>cad_38_x</parent>
+      <child>cad_38_z</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-0.2</lower>
+          <upper>0.2</upper>
+          <effort>100</effort>
+          <velocity>2</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>cad_38_z_joint</joint_name>
+      <topic>/model/jar_robot/cad/cad_38_z_joint</topic>
+      <p_gain>200</p_gain>
+      <d_gain>5</d_gain>
+      <cmd_max>100</cmd_max>
+      <cmd_min>-100</cmd_min>
+    </plugin>
+    <link name="cad_38_r">
+      <pose>0.02192639885470271 -0.04299668036401272 0.11951978132128716 0 0 0</pose>
+      <inertial>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>1e-05</ixx>
+          <iyy>1e-05</iyy>
+          <izz>1e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <visual name="cad_38">
+        <pose>-0.02192639885470271 0.04299668036401272 -0.11951978132128716 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://jar_robot/meshes/cad/lowered/solid_038.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.65 .32 .07 1</ambient>
+          <diffuse>.65 .32 .07 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <joint name="cad_38_r_joint" type="revolute">
+      <parent>cad_38_z</parent>
+      <child>cad_38_r</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-3.141592653589793</lower>
+          <upper>3.141592653589793</upper>
+          <effort>100</effort>
+          <velocity>2</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>cad_38_r_joint</joint_name>
+      <topic>/model/jar_robot/cad/cad_38_r_joint</topic>
+      <p_gain>200</p_gain>
+      <d_gain>5</d_gain>
+      <cmd_max>100</cmd_max>
+      <cmd_min>-100</cmd_min>
+    </plugin>
+    <link name="cad_39_x">
+      <pose>0.02192639885470271 0.04300333000719547 0.11951978132128716 0 0 0</pose>
+      <inertial>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>1e-05</ixx>
+          <iyy>1e-05</iyy>
+          <izz>1e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+    </link>
+    <joint name="cad_39_x_joint" type="prismatic">
+      <parent>base_link</parent>
+      <child>cad_39_x</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-0.2</lower>
+          <upper>0.2</upper>
+          <effort>100</effort>
+          <velocity>2</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>cad_39_x_joint</joint_name>
+      <topic>/model/jar_robot/cad/cad_39_x_joint</topic>
+      <p_gain>200</p_gain>
+      <d_gain>5</d_gain>
+      <cmd_max>100</cmd_max>
+      <cmd_min>-100</cmd_min>
+    </plugin>
+    <link name="cad_39_z">
+      <pose>0.02192639885470271 0.04300333000719547 0.11951978132128716 0 0 0</pose>
+      <inertial>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>1e-05</ixx>
+          <iyy>1e-05</iyy>
+          <izz>1e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+    </link>
+    <joint name="cad_39_z_joint" type="prismatic">
+      <parent>cad_39_x</parent>
+      <child>cad_39_z</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-0.2</lower>
+          <upper>0.2</upper>
+          <effort>100</effort>
+          <velocity>2</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>cad_39_z_joint</joint_name>
+      <topic>/model/jar_robot/cad/cad_39_z_joint</topic>
+      <p_gain>200</p_gain>
+      <d_gain>5</d_gain>
+      <cmd_max>100</cmd_max>
+      <cmd_min>-100</cmd_min>
+    </plugin>
+    <link name="cad_39_r">
+      <pose>0.02192639885470271 0.04300333000719547 0.11951978132128716 0 0 0</pose>
+      <inertial>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>1e-05</ixx>
+          <iyy>1e-05</iyy>
+          <izz>1e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <visual name="cad_39">
+        <pose>-0.02192639885470271 -0.04300333000719547 -0.11951978132128716 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://jar_robot/meshes/cad/lowered/solid_039.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.65 .32 .07 1</ambient>
+          <diffuse>.65 .32 .07 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <joint name="cad_39_r_joint" type="revolute">
+      <parent>cad_39_z</parent>
+      <child>cad_39_r</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-3.141592653589793</lower>
+          <upper>3.141592653589793</upper>
+          <effort>100</effort>
+          <velocity>2</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>cad_39_r_joint</joint_name>
+      <topic>/model/jar_robot/cad/cad_39_r_joint</topic>
+      <p_gain>200</p_gain>
+      <d_gain>5</d_gain>
+      <cmd_max>100</cmd_max>
+      <cmd_min>-100</cmd_min>
+    </plugin>
+    <link name="cad_40_x">
+      <pose>0.02193955983966589 0.041003329679369926 0.12689251080155373 0 0 0</pose>
+      <inertial>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>1e-05</ixx>
+          <iyy>1e-05</iyy>
+          <izz>1e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+    </link>
+    <joint name="cad_40_x_joint" type="prismatic">
+      <parent>base_link</parent>
+      <child>cad_40_x</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-0.2</lower>
+          <upper>0.2</upper>
+          <effort>100</effort>
+          <velocity>2</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>cad_40_x_joint</joint_name>
+      <topic>/model/jar_robot/cad/cad_40_x_joint</topic>
+      <p_gain>200</p_gain>
+      <d_gain>5</d_gain>
+      <cmd_max>100</cmd_max>
+      <cmd_min>-100</cmd_min>
+    </plugin>
+    <link name="cad_40_z">
+      <pose>0.02193955983966589 0.041003329679369926 0.12689251080155373 0 0 0</pose>
+      <inertial>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>1e-05</ixx>
+          <iyy>1e-05</iyy>
+          <izz>1e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+    </link>
+    <joint name="cad_40_z_joint" type="prismatic">
+      <parent>cad_40_x</parent>
+      <child>cad_40_z</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-0.2</lower>
+          <upper>0.2</upper>
+          <effort>100</effort>
+          <velocity>2</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>cad_40_z_joint</joint_name>
+      <topic>/model/jar_robot/cad/cad_40_z_joint</topic>
+      <p_gain>200</p_gain>
+      <d_gain>5</d_gain>
+      <cmd_max>100</cmd_max>
+      <cmd_min>-100</cmd_min>
+    </plugin>
+    <link name="cad_40_r">
+      <pose>0.02193955983966589 0.041003329679369926 0.12689251080155373 0 0 0</pose>
+      <inertial>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>1e-05</ixx>
+          <iyy>1e-05</iyy>
+          <izz>1e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <visual name="cad_40">
+        <pose>-0.02193955983966589 -0.041003329679369926 -0.12689251080155373 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://jar_robot/meshes/cad/lowered/solid_040.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.65 .32 .07 1</ambient>
+          <diffuse>.65 .32 .07 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <joint name="cad_40_r_joint" type="revolute">
+      <parent>cad_40_z</parent>
+      <child>cad_40_r</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-3.141592653589793</lower>
+          <upper>3.141592653589793</upper>
+          <effort>100</effort>
+          <velocity>2</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>cad_40_r_joint</joint_name>
+      <topic>/model/jar_robot/cad/cad_40_r_joint</topic>
+      <p_gain>200</p_gain>
+      <d_gain>5</d_gain>
+      <cmd_max>100</cmd_max>
+      <cmd_min>-100</cmd_min>
+    </plugin>
+    <link name="cad_41_x">
+      <pose>-0.007826462155207992 3.3248215913772583e-06 0.13063202053308487 0 0 0</pose>
+      <inertial>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>1e-05</ixx>
+          <iyy>1e-05</iyy>
+          <izz>1e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+    </link>
+    <joint name="cad_41_x_joint" type="prismatic">
+      <parent>base_link</parent>
+      <child>cad_41_x</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-0.2</lower>
+          <upper>0.2</upper>
+          <effort>100</effort>
+          <velocity>2</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>cad_41_x_joint</joint_name>
+      <topic>/model/jar_robot/cad/cad_41_x_joint</topic>
+      <p_gain>200</p_gain>
+      <d_gain>5</d_gain>
+      <cmd_max>100</cmd_max>
+      <cmd_min>-100</cmd_min>
+    </plugin>
+    <link name="cad_41_z">
+      <pose>-0.007826462155207992 3.3248215913772583e-06 0.13063202053308487 0 0 0</pose>
+      <inertial>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>1e-05</ixx>
+          <iyy>1e-05</iyy>
+          <izz>1e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+    </link>
+    <joint name="cad_41_z_joint" type="prismatic">
+      <parent>cad_41_x</parent>
+      <child>cad_41_z</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-0.2</lower>
+          <upper>0.2</upper>
+          <effort>100</effort>
+          <velocity>2</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>cad_41_z_joint</joint_name>
+      <topic>/model/jar_robot/cad/cad_41_z_joint</topic>
+      <p_gain>200</p_gain>
+      <d_gain>5</d_gain>
+      <cmd_max>100</cmd_max>
+      <cmd_min>-100</cmd_min>
+    </plugin>
+    <link name="cad_41_r">
+      <pose>-0.007826462155207992 3.3248215913772583e-06 0.13063202053308487 0 0 0</pose>
+      <inertial>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>1e-05</ixx>
+          <iyy>1e-05</iyy>
+          <izz>1e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <visual name="cad_41">
+        <pose>0.007826462155207992 -3.3248215913772583e-06 -0.13063202053308487 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://jar_robot/meshes/cad/lowered/solid_041.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.65 .32 .07 1</ambient>
+          <diffuse>.65 .32 .07 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <joint name="cad_41_r_joint" type="revolute">
+      <parent>cad_41_z</parent>
+      <child>cad_41_r</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-3.141592653589793</lower>
+          <upper>3.141592653589793</upper>
+          <effort>100</effort>
+          <velocity>2</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>cad_41_r_joint</joint_name>
+      <topic>/model/jar_robot/cad/cad_41_r_joint</topic>
+      <p_gain>200</p_gain>
+      <d_gain>5</d_gain>
+      <cmd_max>100</cmd_max>
+      <cmd_min>-100</cmd_min>
+    </plugin>
+    <link name="cad_43_x">
+      <pose>0.051705580204725266 3.3248215913772583e-06 0.12315300107002258 0 0 0</pose>
+      <inertial>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>1e-05</ixx>
+          <iyy>1e-05</iyy>
+          <izz>1e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+    </link>
+    <joint name="cad_43_x_joint" type="prismatic">
+      <parent>base_link</parent>
+      <child>cad_43_x</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-0.2</lower>
+          <upper>0.2</upper>
+          <effort>100</effort>
+          <velocity>2</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>cad_43_x_joint</joint_name>
+      <topic>/model/jar_robot/cad/cad_43_x_joint</topic>
+      <p_gain>200</p_gain>
+      <d_gain>5</d_gain>
+      <cmd_max>100</cmd_max>
+      <cmd_min>-100</cmd_min>
+    </plugin>
+    <link name="cad_43_z">
+      <pose>0.051705580204725266 3.3248215913772583e-06 0.12315300107002258 0 0 0</pose>
+      <inertial>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>1e-05</ixx>
+          <iyy>1e-05</iyy>
+          <izz>1e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+    </link>
+    <joint name="cad_43_z_joint" type="prismatic">
+      <parent>cad_43_x</parent>
+      <child>cad_43_z</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-0.2</lower>
+          <upper>0.2</upper>
+          <effort>100</effort>
+          <velocity>2</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>cad_43_z_joint</joint_name>
+      <topic>/model/jar_robot/cad/cad_43_z_joint</topic>
+      <p_gain>200</p_gain>
+      <d_gain>5</d_gain>
+      <cmd_max>100</cmd_max>
+      <cmd_min>-100</cmd_min>
+    </plugin>
+    <link name="cad_43_r">
+      <pose>0.051705580204725266 3.3248215913772583e-06 0.12315300107002258 0 0 0</pose>
+      <inertial>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>1e-05</ixx>
+          <iyy>1e-05</iyy>
+          <izz>1e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <visual name="cad_43">
+        <pose>-0.051705580204725266 -3.3248215913772583e-06 -0.12315300107002258 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://jar_robot/meshes/cad/lowered/solid_043.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.65 .32 .07 1</ambient>
+          <diffuse>.65 .32 .07 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <joint name="cad_43_r_joint" type="revolute">
+      <parent>cad_43_z</parent>
+      <child>cad_43_r</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-3.141592653589793</lower>
+          <upper>3.141592653589793</upper>
+          <effort>100</effort>
+          <velocity>2</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>cad_43_r_joint</joint_name>
+      <topic>/model/jar_robot/cad/cad_43_r_joint</topic>
+      <p_gain>200</p_gain>
+      <d_gain>5</d_gain>
+      <cmd_max>100</cmd_max>
+      <cmd_min>-100</cmd_min>
+    </plugin>
+    <link name="cad_48_x">
+      <pose>-0.007852776208892465 3.3248215913772583e-06 0.11588655412197113 0 0 0</pose>
+      <inertial>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>1e-05</ixx>
+          <iyy>1e-05</iyy>
+          <izz>1e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+    </link>
+    <joint name="cad_48_x_joint" type="prismatic">
+      <parent>base_link</parent>
+      <child>cad_48_x</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-0.2</lower>
+          <upper>0.2</upper>
+          <effort>100</effort>
+          <velocity>2</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>cad_48_x_joint</joint_name>
+      <topic>/model/jar_robot/cad/cad_48_x_joint</topic>
+      <p_gain>200</p_gain>
+      <d_gain>5</d_gain>
+      <cmd_max>100</cmd_max>
+      <cmd_min>-100</cmd_min>
+    </plugin>
+    <link name="cad_48_z">
+      <pose>-0.007852776208892465 3.3248215913772583e-06 0.11588655412197113 0 0 0</pose>
+      <inertial>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>1e-05</ixx>
+          <iyy>1e-05</iyy>
+          <izz>1e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+    </link>
+    <joint name="cad_48_z_joint" type="prismatic">
+      <parent>cad_48_x</parent>
+      <child>cad_48_z</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-0.2</lower>
+          <upper>0.2</upper>
+          <effort>100</effort>
+          <velocity>2</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>cad_48_z_joint</joint_name>
+      <topic>/model/jar_robot/cad/cad_48_z_joint</topic>
+      <p_gain>200</p_gain>
+      <d_gain>5</d_gain>
+      <cmd_max>100</cmd_max>
+      <cmd_min>-100</cmd_min>
+    </plugin>
+    <link name="cad_48_r">
+      <pose>-0.007852776208892465 3.3248215913772583e-06 0.11588655412197113 0 0 0</pose>
+      <inertial>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>1e-05</ixx>
+          <iyy>1e-05</iyy>
+          <izz>1e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <visual name="cad_48">
+        <pose>0.007852776208892465 -3.3248215913772583e-06 -0.11588655412197113 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://jar_robot/meshes/cad/lowered/solid_048.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.65 .32 .07 1</ambient>
+          <diffuse>.65 .32 .07 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <joint name="cad_48_r_joint" type="revolute">
+      <parent>cad_48_z</parent>
+      <child>cad_48_r</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-3.141592653589793</lower>
+          <upper>3.141592653589793</upper>
+          <effort>100</effort>
+          <velocity>2</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>cad_48_r_joint</joint_name>
+      <topic>/model/jar_robot/cad/cad_48_r_joint</topic>
+      <p_gain>200</p_gain>
+      <d_gain>5</d_gain>
+      <cmd_max>100</cmd_max>
+      <cmd_min>-100</cmd_min>
+    </plugin>
+    <link name="cad_49_x">
+      <pose>-0.007852783892303705 -0.04099668003618717 0.11588654667139053 0 0 0</pose>
+      <inertial>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>1e-05</ixx>
+          <iyy>1e-05</iyy>
+          <izz>1e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+    </link>
+    <joint name="cad_49_x_joint" type="prismatic">
+      <parent>base_link</parent>
+      <child>cad_49_x</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-0.2</lower>
+          <upper>0.2</upper>
+          <effort>100</effort>
+          <velocity>2</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>cad_49_x_joint</joint_name>
+      <topic>/model/jar_robot/cad/cad_49_x_joint</topic>
+      <p_gain>200</p_gain>
+      <d_gain>5</d_gain>
+      <cmd_max>100</cmd_max>
+      <cmd_min>-100</cmd_min>
+    </plugin>
+    <link name="cad_49_z">
+      <pose>-0.007852783892303705 -0.04099668003618717 0.11588654667139053 0 0 0</pose>
+      <inertial>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>1e-05</ixx>
+          <iyy>1e-05</iyy>
+          <izz>1e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+    </link>
+    <joint name="cad_49_z_joint" type="prismatic">
+      <parent>cad_49_x</parent>
+      <child>cad_49_z</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-0.2</lower>
+          <upper>0.2</upper>
+          <effort>100</effort>
+          <velocity>2</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>cad_49_z_joint</joint_name>
+      <topic>/model/jar_robot/cad/cad_49_z_joint</topic>
+      <p_gain>200</p_gain>
+      <d_gain>5</d_gain>
+      <cmd_max>100</cmd_max>
+      <cmd_min>-100</cmd_min>
+    </plugin>
+    <link name="cad_49_r">
+      <pose>-0.007852783892303705 -0.04099668003618717 0.11588654667139053 0 0 0</pose>
+      <inertial>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>1e-05</ixx>
+          <iyy>1e-05</iyy>
+          <izz>1e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <visual name="cad_49">
+        <pose>0.007852783892303705 0.04099668003618717 -0.11588654667139053 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://jar_robot/meshes/cad/lowered/solid_049.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.65 .32 .07 1</ambient>
+          <diffuse>.65 .32 .07 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <joint name="cad_49_r_joint" type="revolute">
+      <parent>cad_49_z</parent>
+      <child>cad_49_r</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-3.141592653589793</lower>
+          <upper>3.141592653589793</upper>
+          <effort>100</effort>
+          <velocity>2</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>cad_49_r_joint</joint_name>
+      <topic>/model/jar_robot/cad/cad_49_r_joint</topic>
+      <p_gain>200</p_gain>
+      <d_gain>5</d_gain>
+      <cmd_max>100</cmd_max>
+      <cmd_min>-100</cmd_min>
+    </plugin>
+    <link name="cad_50_x">
+      <pose>-0.007852783659473062 0.041003329679369926 0.11588655412197113 0 0 0</pose>
+      <inertial>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>1e-05</ixx>
+          <iyy>1e-05</iyy>
+          <izz>1e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+    </link>
+    <joint name="cad_50_x_joint" type="prismatic">
+      <parent>base_link</parent>
+      <child>cad_50_x</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-0.2</lower>
+          <upper>0.2</upper>
+          <effort>100</effort>
+          <velocity>2</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>cad_50_x_joint</joint_name>
+      <topic>/model/jar_robot/cad/cad_50_x_joint</topic>
+      <p_gain>200</p_gain>
+      <d_gain>5</d_gain>
+      <cmd_max>100</cmd_max>
+      <cmd_min>-100</cmd_min>
+    </plugin>
+    <link name="cad_50_z">
+      <pose>-0.007852783659473062 0.041003329679369926 0.11588655412197113 0 0 0</pose>
+      <inertial>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>1e-05</ixx>
+          <iyy>1e-05</iyy>
+          <izz>1e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+    </link>
+    <joint name="cad_50_z_joint" type="prismatic">
+      <parent>cad_50_x</parent>
+      <child>cad_50_z</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-0.2</lower>
+          <upper>0.2</upper>
+          <effort>100</effort>
+          <velocity>2</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>cad_50_z_joint</joint_name>
+      <topic>/model/jar_robot/cad/cad_50_z_joint</topic>
+      <p_gain>200</p_gain>
+      <d_gain>5</d_gain>
+      <cmd_max>100</cmd_max>
+      <cmd_min>-100</cmd_min>
+    </plugin>
+    <link name="cad_50_r">
+      <pose>-0.007852783659473062 0.041003329679369926 0.11588655412197113 0 0 0</pose>
+      <inertial>
+        <mass>0.005</mass>
+        <inertia>
+          <ixx>1e-05</ixx>
+          <iyy>1e-05</iyy>
+          <izz>1e-05</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <visual name="cad_50">
+        <pose>0.007852783659473062 -0.041003329679369926 -0.11588655412197113 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://jar_robot/meshes/cad/lowered/solid_050.stl</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>.65 .32 .07 1</ambient>
+          <diffuse>.65 .32 .07 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <joint name="cad_50_r_joint" type="revolute">
+      <parent>cad_50_z</parent>
+      <child>cad_50_r</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-3.141592653589793</lower>
+          <upper>3.141592653589793</upper>
+          <effort>100</effort>
+          <velocity>2</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>cad_50_r_joint</joint_name>
+      <topic>/model/jar_robot/cad/cad_50_r_joint</topic>
+      <p_gain>200</p_gain>
+      <d_gain>5</d_gain>
+      <cmd_max>100</cmd_max>
+      <cmd_min>-100</cmd_min>
+    </plugin>
+  </model>
+</sdf>
