@@ -24,7 +24,7 @@ unset camera_stack_lib
 export PYTHONPATH="$root${PYTHONPATH:+:$PYTHONPATH}"
 export ROS_DOMAIN_ID=${JAR_BLUE_ROS_DOMAIN_ID:-87}
 export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
-echo "[升降约定] 抬升=${JAR_V2_LIFT_UP:-160}°  下降=${JAR_V2_LIFT_DOWN:-20}°（与车上遥控 r=160 升、f=20 降一致；实测相反时设置 JAR_V2_LIFT_UP/JAR_V2_LIFT_DOWN）"
+echo "[升降约定] 抬升=${JAR_V2_LIFT_UP:-20}°  下降=${JAR_V2_LIFT_DOWN:-160}°（现场复核：20° 升、160° 降，与固件一致）"
 if [[ $mode == --observe ]]; then
   echo '[只读观察] 不启动驱动、不发送速度或升降、不改变运动控制归属。'
   exec python3 -m auto_v2.ros --config "$root/config"

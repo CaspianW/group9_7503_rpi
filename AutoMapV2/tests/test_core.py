@@ -76,8 +76,8 @@ class PlanningTests(unittest.TestCase):
 
 class FeedbackTests(unittest.TestCase):
     def test_lift_angles_follow_pi_convention(self):
-        # Measured on the car 2026-11-30: remote r=160 raises, f=20 lowers.
-        self.assertEqual((LIFT_UP,LIFT_DOWN),(160,20))
+        # Re-checked on the car 2026-11-30: 20 raises, 160 lowers (matches firmware config).
+        self.assertEqual((LIFT_UP,LIFT_DOWN),(20,160))
 
     def test_lift_fallback_requires_fresh_settled_state_after_command(self):
         good=dict(lift_state=1,drive_ready=True,angle=20)

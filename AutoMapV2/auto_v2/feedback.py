@@ -3,10 +3,10 @@ import math
 import os
 import re
 
-# 2026-11-30 现场实测：车上遥控 r 发 160°，升降台上升；f 发 20°，下降。
-# 因此 160° = 抬升（顶起货架），20° = 下降（空载下位）。如机构改装后方向相反，用环境变量覆盖。
-LIFT_UP = int(os.environ.get('JAR_V2_LIFT_UP', '160'))
-LIFT_DOWN = int(os.environ.get('JAR_V2_LIFT_DOWN', '20'))
+# 2026-11-30 现场复核：遥控 f 发 20° 时升降台上升，r 发 160° 时下降（遥控上的文字标反了）。
+# 与固件 config.h（RAISED=20、LOWERED=160）和烧录清单 lift_up=20 一致：20° = 抬升，160° = 下降。
+LIFT_UP = int(os.environ.get('JAR_V2_LIFT_UP', '20'))
+LIFT_DOWN = int(os.environ.get('JAR_V2_LIFT_DOWN', '160'))
 
 
 def lift_settled(sample,lifter_state,angle,sent,now):
