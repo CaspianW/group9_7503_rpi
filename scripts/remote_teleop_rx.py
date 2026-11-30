@@ -42,19 +42,22 @@ from terminal_remote import configure_teleop, ensure_hardware
 class Group9RemoteTeleopRx(Node):
     WATCHDOG_S = 0.25
 
-    def __init__(self, *, lift_up=20, lift_down=160):
+    def __init__(self, *, lift_up=20, lift_down=160, use_supervisor=False):
         super().__init__('win_remote_teleop_rx')
         self.lift_up = int(lift_up)
         self.lift_down = int(lift_down)
+        self.use_supervisor = bool(use_supervisor)
 
-        self.cmd_pub = self.create_publisher(Twist, '/cmd_vel_teleop', 1)
+        vel_topic = '/cmd_vel_teleop' if self.use_supervisor else '/cmd_vel'
+        self.cmd_pub = self.create_publisher(Twist, vel_topic, 1)
         self.owner_pub = self.create_publisher(Bool, '/teleop_active', 1)
         self.lift_pub = self.create_publisher(Int32, '/lifter_command', 1)
         self.estop_pub = self.create_publisher(Bool, '/emergency_stop', 1)
 
         self.create_subscription(String, '/v8_status', self.on_v8_status, 10)
         self.create_subscription(Int32, '/lifter_state', self.on_lift_state, 10)
-        self.create_subscription(String, '/motion_status', self.on_motion_status, 10)
+        if self.use_supervisor:
+            self.create_subscription(String, '/motion_status', self.on_motion_status, 10)
         self.create_subscription(String, '/terminal/qr_code', self.on_qr, 10)
         self.create_subscription(String, '/qr_code', self.on_qr, 10)
         self.create_subscription(Image, '/camera/image_raw', self.on_camera_image, qos_profile_sensor_data)
@@ -239,6 +242,9 @@ class Group9RemoteTeleopRx(Node):
             self.stop_motion()
         elif self.active and self.moving:
             self.owner_pub.publish(Bool(data=True))
+            msg = Twist()
+            msg.linear.x, msg.linear.y, msg.angular.z = self.current_vel
+            self.cmd_pub.publish(msg)
 
 
 def main():
@@ -249,7 +255,7 @@ def main():
     parser.add_argument('--lift-down', type=int, default=160, help='Lift lowered servo angle deg (default: 160)')
     args = parser.parse_args()
 
-    child = log = scanner = scanner_log = node = executor = None
+    child = log = node = executor = None
 
     def _on_signal(_signum, _frame):
         raise KeyboardInterrupt()
@@ -259,32 +265,19 @@ def main():
 
     rclpy.init(signal_handler_options=SignalHandlerOptions.NO)
     try:
-        node = Group9RemoteTeleopRx(lift_up=args.lift_up, lift_down=args.lift_down)
+        probe = rclpy.create_node('win_remote_teleop_probe')
+        try:
+            child, log, use_supervisor = ensure_hardware(probe, teaching=args.no_drivers)
+            if use_supervisor:
+                configure_teleop(probe)
+        finally:
+            probe.destroy_node()
+
+        node = Group9RemoteTeleopRx(
+            lift_up=args.lift_up, lift_down=args.lift_down, use_supervisor=use_supervisor,
+        )
         executor = SingleThreadedExecutor()
         executor.add_node(node)
-
-        child, log = ensure_hardware(node, teaching=args.no_drivers)
-        configure_teleop(node)
-
-        run_dir = _SCRIPTS_DIR.parent / 'run'
-        run_dir.mkdir(exist_ok=True)
-        scanner_log = (run_dir / f'win_teleop_qr_{time.strftime("%Y%m%d_%H%M%S")}.log').open('w', encoding='utf-8')
-        scanner = subprocess.Popen(
-            [
-                'ros2', 'run', 'jar_qr_scanner', 'qr_scanner_node', '--ros-args',
-                '-r', '__node:=terminal_qr_scanner',
-                '-p', 'mission_gated:=false',
-                '-p', 'identity_only:=true',
-                '-p', 'camera_topic:=/camera/image_raw',
-                '-p', 'stable_frames:=1',
-                '-r', '/qr_code:=/terminal/qr_code',
-                '-r', '/qr_observation:=/terminal/qr_observation',
-                '-r', '/qr_status:=/terminal/qr_status',
-            ],
-            stdout=scanner_log,
-            stderr=subprocess.STDOUT,
-            start_new_session=True,
-        )
 
         print('TELEOP_READY', flush=True)
         node.emit_qr_state(force=True)
@@ -294,9 +287,7 @@ def main():
         running = True
         while running and rclpy.ok():
             if child is not None and child.poll() is not None:
-                raise RuntimeError(f'Hardware bringup exited unexpectedly; check {log.name}')
-            if scanner is not None and scanner.poll() is not None:
-                raise RuntimeError(f'QR scanner exited unexpectedly; check {scanner_log.name}')
+                raise RuntimeError(f'Hardware bridge exited unexpectedly; check {log.name}')
 
             executor.spin_once(timeout_sec=0.01)
             rlist, _, _ = select.select([stdin_fd], [], [], 0.01)
@@ -329,10 +320,6 @@ def main():
                 pass
         if child is not None:
             stop_process(child)
-        if scanner is not None:
-            stop_process(scanner)
-        if scanner_log is not None:
-            scanner_log.close()
         if log is not None:
             log.close()
         if executor is not None:

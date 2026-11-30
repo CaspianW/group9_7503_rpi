@@ -17,8 +17,15 @@ from rclpy.parameter_client import AsyncParameterClient
 from geometry_msgs.msg import Twist
 from std_msgs.msg import Bool, Int32, String
 
-from robot_session import bringup_command, read_yaml
+from robot_session import read_yaml
 from auto_map import stop_process
+
+DEFAULT_SERIAL_CANDIDATES = (
+    '/dev/serial/by-id/usb-Silicon_Labs_CP2102_USB_to_UART_Bridge_Controller_0001-if00-port0',
+    '/dev/serial/by-id/usb-Silicon_Labs_ea60_0001-if00-port0',
+    '/dev/ttyUSB0',
+    '/dev/ttyACM0',
+)
 
 MOVES = {'w': (.5, 0., 0.), 's': (-.5, 0., 0.),
          'a': (0., .5, 0.), 'd': (0., -.5, 0.),
@@ -27,9 +34,11 @@ REPEAT_TIMEOUT = .25
 
 
 class Controls:
-    def __init__(self, node):
+    def __init__(self, node, *, use_supervisor=True):
         self.node = node
-        self.velocity = node.create_publisher(Twist, '/cmd_vel_teleop', 1)
+        self.use_supervisor = use_supervisor
+        vel_topic = '/cmd_vel_teleop' if use_supervisor else '/cmd_vel'
+        self.velocity = node.create_publisher(Twist, vel_topic, 1)
         self.owner = node.create_publisher(Bool, '/teleop_active', 1)
         self.lift = node.create_publisher(Int32, '/lifter_command', 1)
         self.active = False
@@ -40,7 +49,8 @@ class Controls:
         self.last_qr = ('', 0.)
         self.last_status = {}
         node.create_subscription(String, '/terminal/qr_code', self.qr, 10)
-        node.create_subscription(String, '/motion_status', self.motion_status, 10)
+        if use_supervisor:
+            node.create_subscription(String, '/motion_status', self.motion_status, 10)
         node.create_subscription(String, '/v8_status', self.base_status, 10)
 
     def report(self, source, reason):
@@ -66,6 +76,11 @@ class Controls:
             reason = '升降忙；移动和新的升降请求暂不接受，请等待到位后重新按键'
         elif status.get('drive_ready'):
             reason = '底盘就绪'
+        elif status.get('calibrated_mask') not in (None, 15):
+            reason = (f"底盘未就绪：ESP32 四轮未标定 (calibrated_mask={status.get('calibrated_mask')}, "
+                      f"calibrating={status.get('calibrating')})；需先通过串口执行 CAL,1..4 + SAVE_CAL")
+        elif status.get('inhibited'):
+            reason = f"底盘未就绪：安全禁行中 (inhibited=1, lift_state={status.get('lift_state')})；请按 R/F 等待升降到位稳定"
         else:
             reason = '底盘未就绪：'+msg.data
         self.report('底盘状态', reason)
@@ -122,6 +137,28 @@ def configure_teleop(node):
     print('[遥操] 避障检查已关闭；急停、通信超时和电机保护保留。', flush=True)
 
 
+def _resolve_serial_config():
+    cfg_path = Path(os.environ.get('JAR_PI_CONFIG', '~/.config/jackandros/pi.yaml')).expanduser()
+    cfg = read_yaml(cfg_path) if cfg_path.is_file() else {}
+    if not isinstance(cfg, dict):
+        cfg = {}
+    serial_dev = os.environ.get('JAR_SERIAL_DEV') or cfg.get('serial_dev') or ''
+    if serial_dev:
+        serial_dev = str(Path(serial_dev).expanduser())
+    else:
+        for candidate in DEFAULT_SERIAL_CANDIDATES:
+            if Path(candidate).is_char_device():
+                serial_dev = candidate
+                break
+    odom_params = cfg.get('odom_params') or ''
+    if odom_params:
+        odom_params = str(Path(odom_params).expanduser())
+        if not Path(odom_params).is_file():
+            odom_params = ''
+    serial_baud = int(os.environ.get('JAR_SERIAL_BAUD', cfg.get('serial_baud', 921600)))
+    return serial_dev, serial_baud, odom_params
+
+
 def ensure_hardware(node, *, teaching=False):
     deadline = time.monotonic()+1.5
     while time.monotonic() < deadline:
@@ -130,23 +167,26 @@ def ensure_hardware(node, *, teaching=False):
     if teaching and 'mission_control' in names:
         raise RuntimeError('任务正在运行，无法接入示教遥控')
     if 'v8_serial_bridge' in names and 'motion_supervisor' in names:
-        print('[连接] 使用现有底盘与相机；首次按控制键才接管。', flush=True)
-        return None, None
+        print('[连接] 使用现有底盘与监督器；首次按控制键才接管（忽略所有传感器检查）。', flush=True)
+        return None, None, True
+    if 'v8_serial_bridge' in names:
+        print('[连接] 直连现有 v8_serial_bridge（不经过监督器、不检查任何传感器）。', flush=True)
+        return None, None, False
     if teaching:
         raise RuntimeError('示教底盘节点尚未就绪')
-    if any(name in names for name in ('v8_serial_bridge', 'motion_supervisor', 'mission_control')):
-        raise RuntimeError('现有机器人会话不完整；不启动第二套设备')
-    cfg = read_yaml(Path(os.environ.get('JAR_PI_CONFIG', '~/.config/jackandros/pi.yaml')).expanduser())
-    for key in ('serial_dev', 'lidar_dev', 'mapping', 'camera', 'odom_params'):
-        if cfg.get(key): cfg[key] = str(Path(cfg[key]).expanduser())
-    for key in ('serial_dev', 'lidar_dev'):
-        device = Path(cfg[key])
-        if not device.is_char_device(): raise RuntimeError('设备不存在：'+str(device))
-        check = subprocess.run(['fuser', str(device)], capture_output=True)
-        if check.returncode != 1: raise RuntimeError('串口正在使用或无法核查：'+str(device))
-    command = bringup_command(cfg)
-    command = [arg for arg in command if not arg.startswith(('camera:=','qr_scanner:='))]
-    command += ['camera:=true', 'qr_scanner:=false']
+    if any(name in names for name in ('motion_supervisor', 'mission_control')):
+        raise RuntimeError('现有机器人会话不完整（缺少 v8_serial_bridge）；请先停止残留节点')
+    serial_dev, serial_baud, odom_params = _resolve_serial_config()
+    device = Path(serial_dev)
+    if not serial_dev or not device.is_char_device():
+        raise RuntimeError('ESP32 串口设备不存在：'+str(serial_dev or '(未找到)'))
+    check = subprocess.run(['fuser', str(device)], capture_output=True)
+    if check.returncode != 1:
+        raise RuntimeError('ESP32 串口正在使用或无法核查：'+str(device))
+    command = ['ros2', 'run', 'jar_bringup', 'v8_serial_bridge', '--ros-args']
+    if odom_params:
+        command += ['--params-file', odom_params]
+    command += ['-p', f'serial_dev:={serial_dev}', '-p', f'serial_baud:={serial_baud}']
     folder = Path(__file__).resolve().parents[1]/'run'
     folder.mkdir(exist_ok=True)
     log = (folder/('terminal_hardware_'+time.strftime('%Y%m%d_%H%M%S')+'.log')).open('w')
@@ -155,43 +195,32 @@ def ensure_hardware(node, *, teaching=False):
     except Exception:
         log.close()
         raise
-    print('[启动] 底盘、雷达、相机与自动扫码；日志：'+log.name, flush=True)
-    return child, log
+    print('[启动] 仅启动底盘串口桥 v8_serial_bridge（忽略雷达/相机/扫码等所有传感器）；日志：'+log.name, flush=True)
+    return child, log, False
 
 
 def main():
     if not sys.stdin.isatty():
         print('请使用交互终端；SSH 请加 -t。', file=sys.stderr)
         return 1
-    child = log = scanner = scanner_log = controls = node = saved = None
+    child = log = controls = node = saved = None
     def interrupted(signum, frame): raise KeyboardInterrupt()
     signal.signal(signal.SIGTERM, interrupted)
     signal.signal(signal.SIGHUP, interrupted)
     rclpy.init()
     try:
         node = rclpy.create_node('terminal_remote')
-        controls = Controls(node)
         teaching = os.environ.get('JAR_TEACH_ONLY') == '1'
-        child, log = ensure_hardware(node, teaching=teaching)
-        if not teaching:
+        child, log, use_supervisor = ensure_hardware(node, teaching=teaching)
+        controls = Controls(node, use_supervisor=use_supervisor)
+        if not teaching and use_supervisor:
             configure_teleop(node)
-            folder=Path(__file__).resolve().parents[1]/'run'
-            folder.mkdir(exist_ok=True)
-            scanner_log=(folder/('terminal_qr_'+time.strftime('%Y%m%d_%H%M%S')+'.log')).open('w')
-            scanner=subprocess.Popen(['ros2','run','jar_qr_scanner','qr_scanner_node','--ros-args',
-                '-r','__node:=terminal_qr_scanner','-p','mission_gated:=false','-p','identity_only:=true',
-                '-p','camera_topic:=/camera/image_raw','-p','stable_frames:=1',
-                '-r','/qr_code:=/terminal/qr_code','-r','/qr_observation:=/terminal/qr_observation',
-                '-r','/qr_status:=/terminal/qr_status'],stdout=scanner_log,stderr=subprocess.STDOUT,
-                start_new_session=True)
         print('按住 W/S 前后、A/D 平移 0.5 m/s，Q/E 转向 0.8 rad/s；R 上升20°，F 下降160°。\n'
-              '空格/X 停车；Ctrl+C 退出。无需回车。扫码成功自动显示。\n'
+              '空格/X 停车；Ctrl+C 退出。无需回车。已忽略雷达/相机等所有传感器检查。\n'
               '终端无松键事件：靠按键重复续行，停止重复后最多0.25秒归零。', flush=True)
         saved = termios.tcgetattr(sys.stdin)
         tty.setcbreak(sys.stdin.fileno())
         while rclpy.ok():
-            if scanner is not None and scanner.poll() is not None:
-                raise RuntimeError('扫码器退出；请检查 '+scanner_log.name)
             if child is not None and child.poll() is not None:
                 raise RuntimeError('设备进程退出；请检查 '+log.name)
             rclpy.spin_once(node, timeout_sec=0.)
@@ -217,8 +246,6 @@ def main():
                 rclpy.spin_once(node, timeout_sec=.02)
         if saved is not None: termios.tcsetattr(sys.stdin, termios.TCSADRAIN, saved)
         if child is not None: stop_process(child)
-        if scanner is not None: stop_process(scanner)
-        if scanner_log is not None: scanner_log.close()
         if log is not None: log.close()
         if node is not None: node.destroy_node()
         rclpy.try_shutdown()

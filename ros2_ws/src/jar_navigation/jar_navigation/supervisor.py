@@ -221,20 +221,21 @@ class Supervisor(Node):
         if now != self.clock_value:
             self.clock_value=now; self.clock_changed_at=wall
         reason='ready'; out=copy.deepcopy(cmd)
+        teleop_bypass=self.source=='teleop' and bool(self.get_parameter('teleop_no_obstacle_check').value)
         known_only=getattr(self,'known_obstacles_only',False) and self.source in ('nav','dock')
         scan_check=not known_only and (self.source!='nav' or self.get_parameter('nav_scan_check').value)
         map_check=known_only or self.source!='nav' or self.get_parameter('nav_map_check').value
-        if getattr(self,'profile_error',''):reason=self.profile_error
+        if getattr(self,'profile_error','') and not teleop_bypass:reason=self.profile_error
         elif self.estop: reason='emergency_stop'
         elif wall-self.clock_changed_at>2.: reason='sensor_timeout'
         elif self.manual and now-self.manual_at>.35: reason='teleop_timeout'
-        elif now-self.scan_at>.6 or now-self.odom_at>.6: reason='sensor_timeout'
+        elif not teleop_bypass and (now-self.scan_at>.6 or now-self.odom_at>.6): reason='sensor_timeout'
         elif now-stamp>.35: reason='command_timeout'
         elif self.source=='stop': reason='stopped'
         elif not all(math.isfinite(v) for v in (cmd.linear.x,cmd.linear.y,cmd.angular.z)): reason='invalid_command'
-        elif self.mode=='front120' and cmd.linear.x < -.001: reason='blind_reverse'
+        elif not teleop_bypass and self.mode=='front120' and cmd.linear.x < -.001: reason='blind_reverse'
         elif abs(cmd.linear.y)>.001 and not self.get_parameter('allow_lateral_motion').value: reason='lateral_disabled'
-        elif scan_check and self.scan is not None and not (self.source=='teleop' and self.get_parameter('teleop_no_obstacle_check').value):
+        elif scan_check and self.scan is not None and not teleop_bypass:
             points=[]; valid=0
             for i,r in enumerate(self.scan.ranges):
                 a=self.scan.angle_min+i*self.scan.angle_increment+self.la
@@ -251,7 +252,7 @@ class Supervisor(Node):
         # Autonomous side/rear sweeps require a known free map in either mode.
         # Autonomous mapping supplies its own prior + measured-obstacle grid;
         # check EVERY mapping command, including forward translation.
-        map_required=(self.mode=='front120' or self.source in ('nav','dock','mapping')) and not (self.source=='teleop' and self.get_parameter('teleop_no_obstacle_check').value)
+        map_required=(self.mode=='front120' or self.source in ('nav','dock','mapping')) and not teleop_bypass
         if reason=='ready' and map_check and map_required and (known_only or self.source=='mapping' or abs(cmd.linear.y)>.001 or cmd.linear.x<-.001 or (abs(cmd.angular.z)>.05 and abs(cmd.linear.x)<.01)):
             reason=self.rotation_map_status(cmd)
         if self.mode=='front120':
